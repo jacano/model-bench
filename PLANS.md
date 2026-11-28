@@ -77,6 +77,33 @@ What actually decides, in order:
    "requests per 5 hours" against, the same window holds three times as many turns — which is
    why their request counts look enormous next to a real session.
 
+## The uncensored market
+
+A chart circulating on 2026-11-28 ("Uncensored AI APIs", 22 providers, November 2026) plots what
+**10,000 DeepSeek V4.1 Flash 1017 requests a month** cost against how many uncensored model
+families each sells. Checked one by one:
+
+- **19 of the 22 resolve**, and what they sell is mostly **per-token or prepaid credit**, not a
+  plan: Unlid is "pay per token", Silk Compute "buy credits once, from $5, no renewal",
+  unrestricted.sh "no subscription needed, and credit you buy does not expire", OpenUncensored
+  "no account, no password, no subscription", UncensoredLabs sells $3-$200 credit packs.
+- **The x-axis is a bill, not a subscription.** "From $5 a month" is $5 of tokens at that
+  volume; the only two rows that looked like real monthly plans were Abliteration ($20/month
+  Developer) and Lebrel ("pay per token, or a monthly plan for chat and agents"). Lutheos sells
+  30-day crypto-funded credit packs from $99 with a 10-15% discount, which is a prepayment, not
+  a subscription.
+- **Two entries do not survive a lookup**: "Unquant AI $99 subscription" resolves to a
+  financial-data MCP, and "Heabsy $15" to an AI consultancy, neither of them an uncensored
+  model API. "Dagon Inference" did not resolve on any domain tried; Refuseless and Nodecode
+  answer 403 to anything but a browser, so they exist but cannot be read.
+- **None of them publishes a dollar ceiling, and none has been measured here.** They are
+  resellers of abliterated open weights (DeepSeek, GLM, Kimi, MiniMax), and the price depends
+  on the route, which is exactly what the 2026-11-24 rule keeps off the chart.
+
+Verdict: a useful shopping list for a per-token uncensored route, and nothing a plan-table can
+hold. If an uncensored model is the requirement, budget it as a spend at a fixed volume, the way
+the chart does, and measure the route before trusting the number.
+
 ## What this means for one agent on DeepSeek V4.1 Flash
 
 - **Pay for a subscription, not for tokens.** All four plans sell list usage at 6-20× the fee;
