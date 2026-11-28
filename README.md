@@ -70,6 +70,7 @@ git clone https://github.com/jacano/dsh-config ../dsh-config
 | `models.csv` | what each route measured on the wire |
 | `models-policy.yml` | the gates, and which ids are admitted |
 | `decisions.md` | what was decided, dated |
+| `PLANS.md` | which providers earn a place on the page, and which do not |
 | `page.html` | the page `chart --html` fills in; Pages serves it from `docs/` |
 
 ## Adding a provider
