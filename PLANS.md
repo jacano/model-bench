@@ -45,6 +45,38 @@ be priced. None of them is a subscription this table can hold.
 | **Coral Bricks** | **$9.99 a month for unlimited tokens** on DeepSeek V4.1 Flash, no meter and no cap — but the key takes **one request at a time**, and it also sells per-token tiers | **out of the table** (no dollar ceiling), and the cheapest thing that exists for a single agent loop. Which tier you get on the subscription is not published, and nobody here has measured it |
 | **Surplus Intelligence** | an inference **market**: one base URL, the router picks the cheapest healthy seller, settlement per request (x402 USDC, prepaid, or a key); 539 models listed, 284 of them unsold when read | **out of the table**: there is no subscription and the price depends on who is selling. Useful as a price check — GLM-5.3 Flash at half list — and not as a main route |
 
+## How many sessions
+
+No provider sells "sessions" — they meter requests and dollars — so a session has to be
+defined before it can be counted. Here it is: **one long agentic session = 100 turns, each
+turn a 36k-token context with 99% of it cached and 600 tokens of output.** At DeepSeek V4.1
+Flash list rates that is $0.00052 a turn on OpenKodo, Command Code and OpenCode, and $0.00104
+on OpenDesign, which bills the peak half of the schedule all day.
+
+| plan | a turn | turns in a 5-hour window | sessions in a month | sessions in a 5-hour window |
+| --- | --- | --- | --- | --- |
+| OpenDesign Go | $0.00104 | 9,600 | 1,152 | 96 |
+| OpenKodo Go | $0.00052 | 47,992 | 1,920 | 480 |
+| Command Code GOAT | $0.00052 | 38,394 | 1,920 | 384 |
+| OpenCode Go | $0.00052 | 38,394 | 1,920 | 384 |
+
+Read the other way round: **30,000 sessions of 100 turns is three million turns**, about
+$1,560 of list usage on the cheaper three and $3,126 on OpenDesign — fifteen to twenty-six
+times what a $10 plan gives. **30,000 turns** is a different question: one 5-hour window on
+OpenKodo covers it whole, and OpenDesign's covers a third.
+
+What actually decides, in order:
+
+1. **The 5-hour window bites long before the month does.** A month is thirty days; the window
+   is what stops a long run on a Tuesday afternoon.
+2. **Parallel agents divide the same window.** Two agents at once is half the turns each, and
+   four is a quarter.
+3. **The per-model cap** is the third limit on OpenKodo and Command Code, and it is the one
+   that bites if you spend the month on one model.
+4. **Shorter turns change everything.** At the 12k context the providers quote their own
+   "requests per 5 hours" against, the same window holds three times as many turns — which is
+   why their request counts look enormous next to a real session.
+
 ## What this means for one agent on DeepSeek V4.1 Flash
 
 - **Pay for a subscription, not for tokens.** All four plans sell list usage at 6-20× the fee;
