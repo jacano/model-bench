@@ -979,7 +979,7 @@
     "five_hours_usd": 25.0,
     "week_usd": 50.0
    },
-   "note": "Go at $9.9 a month, $99 a year: the plan's own API (openkodo.dev/api/public/plans and /api/public/models, read 2026-11-28) gives it $100 of included usage, $25 in any 5 hours and $50 in any 7, 70.000 requests per 5 hours, and a monthly cap on every model it sells - $100 on DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash Eco and GLM-5.3, $66 on GLM-5.2, GLM-5.3 Flash, GLM-5.3 FlashX, Kimi K2.7 Code, Qwen3.7 Plus and MiniMax M3, $60 on Hunyuan 4, $50 on Claude Haiku 4.5, $33 on Qwen3.8 Flash, $22 on MiniMax M3.1 Flash, $10 on Claude Fable 5.1 and 5.2, and $17 on the other sixteen. The fee over min($100, cap) prices a million input tokens of DeepSeek V4.1 Flash at 0.0149 and a million of Claude Opus 5.5 at 2.33. Three of the site's own figures disagree about how wide the plan is: the pricing page's 'Included models' table names 17 rows because that is the Go-versus-OpenCode comparison, the plan's description still says 'the full 20-model catalog', and the API - which is what the checkout meters - carries 32 chat models, every one of them on Go, which is what the FAQ and the home page say as well. It carried 40 this morning: the plan retired eight Claude rows on 2026-11-28 - fable 5.1, haiku 4.5, opus 4.6, 4.7, 4.8 and 5, sonnet 4.6 and 5 - leaving fable 5.2, opus 5.5, sonnet 5.5 and haiku 5.5 of that family. Nine of the thirty-two stay out of this table under the 2026-11-24 rule, because their price rises past a context threshold and a one-price table cannot hold that: Claude Haiku 5.5 (>100K, x5) and the eight GPT rows (gpt-5.6-sol, gpt-5.6-terra, gpt-6-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6.2-sol, gpt-6-astra and gpt-6.2-astra; >272K, input x2 and output x1.5). The 31 carried rows are the API's own rates, cache read included and cache write where the API prices one - the Claude rows; a zero there is left as no separate write charge. DeepSeek bills peak hours and the API's row carries both halves, so its three models draw two points each, as they do on Command Code and OpenCode. Unmeasured: no row in models.csv and nothing admitted, so the chart carries these points with no gate behind them. A first Google or GitHub sign-in carries $10 of welcome usage at $2 per five hours and an invite code makes the first month $4.9; neither is in the price. Pro is $19.9 for double of all of it, and is recorded, not priced.",
+   "note": "Go at $9.9 a month, $99 a year: the plan's own API (openkodo.dev/api/public/plans and /api/public/models, read 2026-11-28) gives it $100 of included usage, $25 in any 5 hours and $50 in any 7, 70.000 requests per 5 hours, and a monthly cap on every model it sells - $100 on DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash Eco and GLM-5.3, $66 on GLM-5.2, GLM-5.3 Flash, GLM-5.3 FlashX, Kimi K2.7 Code, Qwen3.7 Plus and MiniMax M3, $60 on Hunyuan 4, $50 on Claude Haiku 4.5, $33 on Qwen3.8 Flash, $22 on MiniMax M3.1 Flash, $10 on Claude Fable 5.1 and 5.2, and $17 on the other sixteen. The fee over min($100, cap) prices a million input tokens of DeepSeek V4.1 Flash at 0.0149 and a million of Claude Opus 5.5 at 2.33. Three of the site's own figures disagree about how wide the plan is: the pricing page's 'Included models' table names 17 rows because that is the Go-versus-OpenCode comparison, the plan's description still says 'the full 20-model catalog', and the API - which is what the checkout meters - carries 32 chat models, every one of them on Go, which is what the FAQ and the home page say as well. It carried 40 this morning: the plan retired eight Claude rows on 2026-11-28 - fable 5.1, haiku 4.5, opus 4.6, 4.7, 4.8 and 5, sonnet 4.6 and 5 - leaving fable 5.2, opus 5.5, sonnet 5.5 and haiku 5.5 of that family. Nine of the thirty-two stay out of this table under the 2026-11-24 rule, because their price rises past a context threshold and a one-price table cannot hold that: Claude Haiku 5.5 (>100K, x5) and the eight GPT rows (gpt-5.6-sol, gpt-5.6-terra, gpt-6-sol, gpt-6.1-sol, gpt-6.1-terra, gpt-6.2-sol, gpt-6-astra and gpt-6.2-astra; >272K, input x2 and output x1.5). The 31 carried rows are the API's own rates, cache read included and cache write where the API prices one - the Claude rows; a zero there is left as no separate write charge. DeepSeek bills peak hours and the API's row carries both halves, so its three models draw two points each, as they do on Command Code and OpenCode. Unmeasured: no row in models.csv and nothing admitted, so the chart carries these points with no gate behind them. A first Google or GitHub sign-in carries $10 of welcome usage at $2 per five hours and an invite code makes the first month $4.9; neither is in the price. Pro is $19.9 for double of all of it, and is recorded, not priced. 2026-11-30: the catalogue dropped every Claude model - fable 5.2, opus 5.5 and sonnet 5.5 followed the other eight out - so 21 chat models remain and the cheapest top end this block ever drew is gone. DeepSeek V4.1 Flash 1017 lost its off-peak half: the feed carries one price, 0.30 / 0.006 / 1.20, where it carried 0.15 / 0.003 / 0.60 for seventeen hours a day, so its blended million doubles to 0.00191 and the chart draws it once instead of twice. Hy4 was repriced from 0.834 / 2.501 to 6 / 18 and hy4-flash joined at 0.5 / 0.02 / 2 with an off-peak 0.18. The $9.9, the $100 pool and the $25 / $50 windows did not move.",
    "models": [
     {
      "id": "MiniMax-M2.7",
@@ -1010,30 +1010,6 @@
      "output": 0.6
     },
     {
-     "id": "claude-fable-5-2",
-     "name": "Claude Fable 5.2",
-     "input": 8.0,
-     "cache": 0.2,
-     "output": 40.0,
-     "cache_write": 10.0
-    },
-    {
-     "id": "claude-opus-5-5",
-     "name": "Claude Opus 5.5",
-     "input": 4.0,
-     "cache": 0.2,
-     "output": 20.0,
-     "cache_write": 5.0
-    },
-    {
-     "id": "claude-sonnet-5-5",
-     "name": "Claude Sonnet 5.5",
-     "input": 2.0,
-     "cache": 0.1,
-     "output": 10.0,
-     "cache_write": 2.5
-    },
-    {
      "id": "deepseek-v4-pro-0813",
      "name": "DeepSeek V4 Pro 0813",
      "input": 0.66,
@@ -1046,12 +1022,9 @@
     {
      "id": "deepseek-v4.1-flash-1017",
      "name": "DeepSeek V4.1 Flash 1017",
-     "input": 0.15,
-     "cache": 0.003,
-     "output": 0.6,
-     "peak_hours_per_day": 7,
-     "peak_multiplier": 2.0,
-     "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
+     "input": 0.3,
+     "cache": 0.006,
+     "output": 1.2
     },
     {
      "id": "deepseek-v4.1-flash-economy",
@@ -1094,9 +1067,19 @@
     {
      "id": "hy4",
      "name": "Hunyuan 4",
-     "input": 0.834,
-     "cache": 0.042,
-     "output": 2.501
+     "input": 6.0,
+     "cache": 0.3,
+     "output": 18.0
+    },
+    {
+     "id": "hy4-flash",
+     "name": "Hunyuan 4 Flash",
+     "input": 0.18,
+     "cache": 0.004,
+     "output": 0.72,
+     "peak_hours_per_day": 7,
+     "peak_multiplier": 2.7777777777777777,
+     "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
     },
     {
      "id": "kimi-k2.7-code",
@@ -1160,9 +1143,6 @@
     "MiniMax M2.7 Highspeed": 17.0,
     "MiniMax M3": 66.0,
     "MiniMax M3.1 Flash": 22.0,
-    "Claude Fable 5.2": 10.0,
-    "Claude Opus 5.5": 17.0,
-    "Claude Sonnet 5.5": 17.0,
     "DeepSeek V4 Pro 0813": 17.0,
     "DeepSeek V4.1 Flash 1017": 100.0,
     "DeepSeek V4.1 Flash Eco": 100.0,
@@ -1171,6 +1151,7 @@
     "GLM-5.3 Flash": 66.0,
     "GLM-5.3 FlashX": 66.0,
     "Hunyuan 4": 60.0,
+    "Hunyuan 4 Flash": 30.0,
     "Kimi K2.7 Code": 66.0,
     "Kimi K3": 17.0,
     "Kimi K3.1 Pro": 17.0,
@@ -1199,7 +1180,7 @@
     "week_pct": 50,
     "five_hours_pct": 20
    },
-   "note": "OpenCode Go, $10 a month: one allowance per model instead of one pool; the month resets with the paid period, the 5-hour cap is 20% of a model's monthly allowance, the week 50%, and Extra Usage spends the console balance at the Models prices. The rates are the Go endpoint's own, as its models endpoint reported them on 2026-11-22: DeepSeek V4.1 Flash 0.15/0.003/0.6 and V4 Pro 0.66/0.022/1.98, both x2 on weekdays 01-04 and 06-10 UTC (two points, like Command Code's), and the rest as listed. Black Friday's 60% off is on the Models product (GLM-5.3 1.40 -> 0.56, DeepSeek V4.1 Flash 0.30 -> 0.12), not on the Go allowance rates, so it is not in this block. GLM-5.3's $500 is the raised limit good through 2026-11-22 (standard $200 per real-api-pricing, Go Plus $1,000); GLM-5.2 is no longer in the Go endpoint but keeps its hidden console row at $60. Gemini 4 Argon's 50% discount runs through 2026-11-30 and the endpoint doubles it from 2026-12-01. Cache write is the published rate where the plan prints one, and the input rate where it prints '-' (a write is then billed as input); the same rule is in the OpenDesign block. Context-length overrides above the base tier (Grok 4.7 >200k, MiniMax M3 >512k, Haiku 5.5 >100k, Qwen3.7 Plus >256k, the Lunas >272k) are not modelled, and on 2026-11-24 the rows carrying them left the block (six of the seven ids; the decision variant was never carried here): a model whose price changes with context has no single price to compare, so it does not belong in a one-price table. Qwen4 Max and Hy4 are priced from the OpenDesign console catalogue of 2026-11-18; the free models stay out. Endpoint 2026-11-28: Kimi K3.1 Pro's allowance quadrupled from $15 to $60 for the same $10, so its blended million falls from 0,196 to 0,049 and it is the cheapest row above Terminal-Bench 57 on the chart; longcat-2.0 became longcat-2.5 at the same rates and the same $60, and its cache write is the 0 the endpoint prints, not the input rate; GLM-5.3's Go Plus allowance is $400 where this note said $1.000. The roster is 32 chat models, and every new one prices more past a context threshold - grok-4.7 (>200k, x2), gpt-5.6-luna and gpt-6-luna (>272k, input x2 / output x1,5), claude-haiku-5-5 (>100k, x5), minimax-m3 (>512k, x2), qwen3.7-plus (>256k, x3) - so the 2026-11-24 rule keeps all six out, as it kept their predecessors out; the free rows (beam-free, iceman-contributor-free, hy4-flash-free, hungerg-free), the decision models and the embeddings were never in. Go Plus ($40) and Go Teams ($20 a member, two minimum) are recorded, not priced: this block is Go.",
+   "note": "OpenCode Go, $10 a month: one allowance per model instead of one pool; the month resets with the paid period, the 5-hour cap is 20% of a model's monthly allowance, the week 50%, and Extra Usage spends the console balance at the Models prices. The rates are the Go endpoint's own, as its models endpoint reported them on 2026-11-22: DeepSeek V4.1 Flash 0.15/0.003/0.6 and V4 Pro 0.66/0.022/1.98, both x2 on weekdays 01-04 and 06-10 UTC (two points, like Command Code's), and the rest as listed. Black Friday's 60% off is on the Models product (GLM-5.3 1.40 -> 0.56, DeepSeek V4.1 Flash 0.30 -> 0.12), not on the Go allowance rates, so it is not in this block. GLM-5.3's $500 is the raised limit good through 2026-11-22 (standard $200 per real-api-pricing, Go Plus $1,000); GLM-5.2 is no longer in the Go endpoint but keeps its hidden console row at $60. Gemini 4 Argon's 50% discount runs through 2026-11-30 and the endpoint doubles it from 2026-12-01. Cache write is the published rate where the plan prints one, and the input rate where it prints '-' (a write is then billed as input); the same rule is in the OpenDesign block. Context-length overrides above the base tier (Grok 4.7 >200k, MiniMax M3 >512k, Haiku 5.5 >100k, Qwen3.7 Plus >256k, the Lunas >272k) are not modelled, and on 2026-11-24 the rows carrying them left the block (six of the seven ids; the decision variant was never carried here): a model whose price changes with context has no single price to compare, so it does not belong in a one-price table. Qwen4 Max and Hy4 are priced from the OpenDesign console catalogue of 2026-11-18; the free models stay out. Endpoint 2026-11-28: Kimi K3.1 Pro's allowance quadrupled from $15 to $60 for the same $10, so its blended million falls from 0,196 to 0,049 and it is the cheapest row above Terminal-Bench 57 on the chart; longcat-2.0 became longcat-2.5 at the same rates and the same $60, and its cache write is the 0 the endpoint prints, not the input rate; GLM-5.3's Go Plus allowance is $400 where this note said $1.000. The roster is 32 chat models, and every new one prices more past a context threshold - grok-4.7 (>200k, x2), gpt-5.6-luna and gpt-6-luna (>272k, input x2 / output x1,5), claude-haiku-5-5 (>100k, x5), minimax-m3 (>512k, x2), qwen3.7-plus (>256k, x3) - so the 2026-11-24 rule keeps all six out, as it kept their predecessors out; the free rows (beam-free, iceman-contributor-free, hy4-flash-free, hungerg-free), the decision models and the embeddings were never in. Go Plus ($40) and Go Teams ($20 a member, two minimum) are recorded, not priced: this block is Go. 2026-11-30: Gemini 4 Argon's 50% offer ended and the endpoint doubled it - 4 / 0.2 / 20 with a 4 cache write - so its blended million goes from 0.066 to 0.131 and the star comes off it. kimi-k2.7-code left the catalogue, step-5-preview is now step-5 at the same rates, and hy4-flash joined the allowance at 100 (0.07 / 0.003 / 0.281). Twenty-two rows, and the free ones are down to beam-free and iceman-contributor-free.",
    "models": [
     {
      "id": "kimi-k3",
@@ -1228,7 +1209,7 @@
      "cache_write": 2.5
     },
     {
-     "id": "step-5-preview",
+     "id": "step-5",
      "monthly_limit_usd": 15,
      "input": 1.0,
      "cache": 0.1,
@@ -1239,12 +1220,11 @@
     {
      "id": "gemini-4-argon",
      "monthly_limit_usd": 30,
-     "input": 2.0,
-     "cache": 0.1,
-     "output": 10.0,
-     "cache_write": 2.0,
-     "note": "2026-11-22: 50% off through 2026-11-30; the Go models endpoint doubles the rate from 2026-12-01.",
-     "promo": "50% off list to 2026-11-30"
+     "input": 4,
+     "cache": 0.2,
+     "output": 20,
+     "cache_write": 4,
+     "note": "2026-11-30: the 50% offer ended and the endpoint doubled the rate; this is the doubled one, list for the model."
     },
     {
      "id": "glm-5.2",
@@ -1254,14 +1234,6 @@
      "output": 4.4,
      "cache_write": 1.4,
      "note": "2026-11-22: the Go models endpoint no longer lists it; the console table still carries a hidden row, so the last published price stays."
-    },
-    {
-     "id": "kimi-k2.7-code",
-     "monthly_limit_usd": 60,
-     "input": 0.95,
-     "cache": 0.19,
-     "output": 4.0,
-     "cache_write": 0.95
     },
     {
      "id": "deepseek-v4-pro",
@@ -1386,6 +1358,14 @@
      "output": 2.501,
      "rate_source": "catalogue",
      "cache_write": 0.834
+    },
+    {
+     "id": "hy4-flash",
+     "monthly_limit_usd": 100,
+     "input": 0.07,
+     "cache": 0.003,
+     "output": 0.281,
+     "cache_write": 0.07
     }
    ],
    "sources": {
