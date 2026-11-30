@@ -20,17 +20,14 @@ It gets **admitted** to the menu only when a live run also clears the gates (spe
 cache, tools, errors). A priced row with no measurement is a point with no gate behind it,
 and the page says so on the point itself.
 
-## The three that stay
+## The four that stay
 
 | plan | why it stays | what it costs you to find out |
 | --- | --- | --- |
-| **Command Code GOAT** | the **widest table**: 74 priced models, $100 of allowance on DeepSeek V4.1 Flash, GLM-5.3 Flash and both Ling rows, $70 on GLM-5.3 and GLM-5.2. Its roster feed is public, so `audit` can check that every row is still sold — and it now owns both ends of the frontier | no measurement of the route, and every premium model capped at $10-20 |
-| **OpenCode Go** | the **deepest single allowances**: GLM-5.3 at $200 (20× the fee) and Kimi K3.1 Pro at $60, which is the cheapest point above Terminal-Bench 57 at 0.049 a blended million | 22 chat models, and no measurement of the route |
-| **OpenDesign Go** | the only one **measured and verified against an invoice**: 103 t/s, 2.26 s, 100% cache, and `verify` reproduces the billed price. It is no longer on the frontier - Command Code and OpenCode undercut it on DeepSeek by 1.7× - so what it buys you is the evidence, not the price | eleven Coding Plan models, no Top Model credit at all, and the tightest 5-hour window of the four |
-
-On DeepSeek V4.1 Flash alone the three are now 0.00097 (Command Code and OpenCode, off-peak)
-against 0.00161 (OpenDesign), and **the model is not what decides**. What decides is the route's
-behaviour and what else you want to call.
+| **Command Code GOAT** | the **widest table**: 74 priced models, \ of allowance on DeepSeek V4.1 Flash, GLM-5.3 Flash and both Ling rows, \ on GLM-5.3 and GLM-5.2. Its roster feed is public, so \udit\ can check that every row is still sold - and it holds both ends of the frontier | no measurement of the route, and every premium model capped at \-20 |
+| **OpenCode Go** | the **deepest single allowances**: GLM-5.3 at \ (20x the fee) and Kimi K3.1 Pro at \, which is the cheapest point above Terminal-Bench 57 at 0.049 a blended million | 22 chat models, and no measurement of the route |
+| **OpenDesign Go** | the only one **measured and verified against an invoice**: 103 t/s, 2.26 s, 100% cache, and \erify\ reproduces the billed price. It is not on the frontier any more, so what it buys is the evidence, not the price | eleven Coding Plan models, no Top Model credit at all, and the tightest 5-hour window of the four |
+| **OpenKodo Go** | **on watch, not bought**: three protocols on one key, the deepest 5-hour window of the four (\), and a catalogue that changes week by week - it lost every Claude model and DeepSeek's off-peak on 2026-11-30 | on DeepSeek V4.1 Flash it is now the dearest of the four (0.00191), it wins nothing it shares, and its route is unmeasured |
 
 ## What does not get a row
 
@@ -40,9 +37,10 @@ at a price they do not beat, to be **named**. When neither holds, it leaves the 
 
 ### Removed
 
+One provider has gone, and the four that remain are in the table above.
+
 | provider | what it was | why it went |
 | --- | --- | --- |
-| **OpenKodo Go** | $9.9 for $100 of usage and $25 in any 5 hours, three protocols on one key; until 2026-11-28 the cheapest top end anywhere, Claude Opus 5.5 at a $17 cap | the catalogue dropped every Claude model on 2026-11-30 and DeepSeek V4.1 Flash 1017 lost its off-peak half — 0.00096 to 0.00191 — so it won **none of the seven models** it shared with another plan and was the dearest of the four on the one it used to win. Its block is gone from `data/plans.json`; the numbers it held stay in `decisions.md` |
 | **Surplus Intelligence** | an inference market: one base URL, the cheapest healthy seller, settlement per request | a $10 plan sells the same tokens for a tenth of what it quotes even at its best seller, and **284 of its 539 models had no seller at all**. Nothing it does is not done better by a subscription |
 
 ### Named, not priced
@@ -58,13 +56,13 @@ at a price they do not beat, to be **named**. When neither holds, it leaves the 
 No provider sells "sessions" — they meter requests and dollars — so a session has to be
 defined before it can be counted. Here it is: **one long agentic session = 100 turns, each
 turn a 36k-token context with 99% of it cached and 600 tokens of output.** At DeepSeek V4.1
-Flash list rates that is $0.00052 a turn on OpenKodo, Command Code and OpenCode, and $0.00104
-on OpenDesign, which bills the peak half of the schedule all day.
+Flash list rates that is $0.00052 a turn on Command Code and OpenCode, and $0.00104 on
+OpenDesign and on OpenKodo, both of which bill the peak half of the schedule all day.
 
 | plan | a turn | turns in a 5-hour window | sessions in a month | sessions in a 5-hour window |
 | --- | --- | --- | --- | --- |
 | OpenDesign Go | $0.00104 | 9,600 | 1,152 | 96 |
-| OpenKodo Go | $0.00052 | 47,992 | 1,920 | 480 |
+| OpenKodo Go | $0.00104 | 23,996 | 960 | 240 |
 | Command Code GOAT | $0.00052 | 38,394 | 1,920 | 384 |
 | OpenCode Go | $0.00052 | 38,394 | 1,920 | 384 |
 
@@ -118,10 +116,11 @@ the chart does, and measure the route before trusting the number.
   a per-request rail sells it at list.
 - **Command Code and OpenCode are the price**, and both are unmeasured. **OpenDesign is the
   evidence** — same shape, 1.7× the price, and the only number here checked against a bill.
-- **OpenKodo no longer earns a slot**: no Claude, no off-peak on DeepSeek, and it wins nothing
-  against the other three. Its free $10 of welcome usage is still the cheapest way to find out
-  whether the route is any good: `python bench.py measure --provider open-kodo --model
-  deepseek-v4.1-flash-1017 --tbench 38.48`.
+- **OpenKodo stays on watch**: it lost Claude and DeepSeek's off-peak, so it wins nothing
+  today, but the catalogue changes week by week and its 5-hour window is the deepest.
+  Its free $10 of welcome usage is the cheapest way to re-test the route:
+  `python bench.py measure --provider open-kodo --model deepseek-v4.1-flash-1017
+  --tbench 38.48`.
 - **Coral Bricks' $9.99 unlimited** is the cheapest possible answer if one serialized agent on
   one model is all you need — and the wrong answer the moment you want a second model or a
   second loop.
