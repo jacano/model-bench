@@ -32,19 +32,26 @@ On DeepSeek V4.1 Flash alone the three are now 0.00097 (Command Code and OpenCod
 against 0.00161 (OpenDesign), and **the model is not what decides**. What decides is the route's
 behaviour and what else you want to call.
 
-## The four that do not
+## What does not get a row
 
-They still appear on the page, under "beyond the four", with what they are and why they cannot
-be priced. None of them is a subscription this table can hold - except OpenKodo, which is, and
-which no longer earns it.
+Two things are asked of a provider that is not one of the three: it must publish a ceiling in
+dollars and one price per model to be **priced**, and it must offer something the three do not,
+at a price they do not beat, to be **named**. When neither holds, it leaves the page.
 
-| provider | what it actually is | verdict |
+### Removed
+
+| provider | what it was | why it went |
 | --- | --- | --- |
-| **OpenKodo Go** | $9.9 for $100 of usage, $25 in any 5 hours, three protocols on one key, and until 2026-11-28 the cheapest top end anywhere: Claude Opus 5.5 at a $17 cap, 0.229 a blended million at Terminal-Bench 65.8 | **should leave**: the catalogue dropped every Claude model on 2026-11-30, so that top end is gone, and DeepSeek V4.1 Flash 1017 lost its off-peak half in the same window — 0.00096 to 0.00191 — so it is now the dearest of the four on the one model it was cheapest at, and it wins **none of the seven models it shares** with another plan. Unmeasured too. The rows stay in `data/plans.json` until it is pulled, so the claim can be re-checked |
-| **OpenGateway** | a gateway: prepaid credits, 114 models, "no monthly invoice and no subscription", plus its own UltraFast variants | **out of the table**, and it left honestly: its rows price by context band. Worth a key only as a router |
-| **Experiential Labs** | flat plans with daily token buckets — Free 1M tokens a day, Pro $20, Max $200, Ultra $2,000 — on a router of 300 models | **out of the table**: the limits are tokens per day, not dollars. The Free tier is real and still serves DeepSeek V4.1 Flash; the uncensored build that was measured here went paid on **26 November 2026** |
-| **Coral Bricks** | **$9.99 a month for unlimited tokens** on DeepSeek V4.1 Flash, no meter and no cap — but the key takes **one request at a time**, and it also sells per-token tiers | **out of the table** (no dollar ceiling), and the cheapest thing that exists for a single agent loop. Which tier you get on the subscription is not published, and nobody here has measured it |
-| **Surplus Intelligence** | an inference **market**: one base URL, the router picks the cheapest healthy seller, settlement per request (x402 USDC, prepaid, or a key); 539 models listed, 284 of them unsold when read | **out of the table**: there is no subscription and the price depends on who is selling. Useful as a price check — GLM-5.3 Flash at half list — and not as a main route |
+| **OpenKodo Go** | $9.9 for $100 of usage and $25 in any 5 hours, three protocols on one key; until 2026-11-28 the cheapest top end anywhere, Claude Opus 5.5 at a $17 cap | the catalogue dropped every Claude model on 2026-11-30 and DeepSeek V4.1 Flash 1017 lost its off-peak half — 0.00096 to 0.00191 — so it won **none of the seven models** it shared with another plan and was the dearest of the four on the one it used to win. Its block is gone from `data/plans.json`; the numbers it held stay in `decisions.md` |
+| **Surplus Intelligence** | an inference market: one base URL, the cheapest healthy seller, settlement per request | a $10 plan sells the same tokens for a tenth of what it quotes even at its best seller, and **284 of its 539 models had no seller at all**. Nothing it does is not done better by a subscription |
+
+### Named, not priced
+
+| provider | what it actually is | why it keeps a note |
+| --- | --- | --- |
+| **Coral Bricks** | **$9.99 a month for unlimited tokens** on DeepSeek V4.1 Flash, no meter and no cap — but the key takes **one request at a time**; it also sells per-token tiers | nothing else in the set sells unlimited, and for one serialized agent it is the cheapest thing that exists. Which tier you get is not published |
+| **Experiential Labs** | flat plans with daily token buckets — Free 1M tokens a day, Pro $20, Max $200, Ultra $2,000 — on a router of 300 models | a free daily allowance is something none of the three offers, and the uncensored build measured here went paid on 26 November 2026 |
+| **OpenGateway** | a gateway: prepaid credits, 114 models, "no monthly invoice and no subscription", and a public promotion feed — DeepSeek V4.1 Flash Eco at −90%, its UltraFast lane at −70% until 01:00Z | a pay-per-request burst in a faster serving lane is not something a $10 plan can sell. But at −90% its blended million is 0.0019 and the fast lane 0.0058, against 0.00097 on the cheapest plan: worth a key for a burst, never as a plan |
 
 ## How many sessions
 
