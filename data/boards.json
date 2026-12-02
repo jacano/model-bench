@@ -418,6 +418,185 @@
      "arena_rank": 66
     }
    }
+  },
+  "artificial-arena": {
+   "label": "Artificial Arena (composite)",
+   "short": "Artificial Arena",
+   "unit": "composite, 50 = the field's average",
+   "source": "built here",
+   "fetched": "2026-12-02",
+   "floor": 40.0,
+   "note": "not published by anybody: linearbench's Artificial Arena is its own blend and its formula is not public, and its data sits in a Firestore this cannot read. This is our own: the mean of the two z-scores of the AA Intelligence Index and the Agent Arena net improvement, over the models both rank, placed on 50 + 15z, so 50 is the average of that set and 65 one standard deviation above it; the floor is 40, two thirds of a standard deviation below the average, which is where a model stops being in the bottom quarter of both. Reproduce it from the two boards above; it moves when they move.",
+   "models": {
+    "claudefable52": {
+     "label": "Claude Fable 5.2",
+     "catalogue_id": "claude-fable-5-2",
+     "score": 75.9,
+     "aa": 65.0,
+     "arena": 22.9
+    },
+    "claudeopus55": {
+     "label": "Claude Opus 5.5",
+     "catalogue_id": "claude-opus-5-5",
+     "score": 69.3,
+     "aa": 59.0,
+     "arena": 18.9
+    },
+    "claudesonnet55": {
+     "label": "Claude Sonnet 5.5",
+     "catalogue_id": "claude-sonnet-5-5",
+     "score": 65.3,
+     "aa": 55.0,
+     "arena": 16.7
+    },
+    "claudehaiku55": {
+     "label": "Claude Haiku 5.5",
+     "catalogue_id": "claude-haiku-5-5",
+     "score": 42.1,
+     "aa": 37.0,
+     "arena": 0.3
+    },
+    "gpt62astra": {
+     "label": "GPT-6.2 Astra",
+     "catalogue_id": "gpt-6.2-astra",
+     "score": 66.3,
+     "aa": 62.0,
+     "arena": 13.3
+    },
+    "gpt62sol": {
+     "label": "GPT-6.2 Sol",
+     "catalogue_id": "gpt-6.2-sol",
+     "score": 60.7,
+     "aa": 57.0,
+     "arena": 9.8
+    },
+    "gpt61terra": {
+     "label": "GPT-6.1 Terra",
+     "catalogue_id": "gpt-6.1-terra",
+     "score": 56.5,
+     "aa": 51.0,
+     "arena": 8.6
+    },
+    "gpt6luna": {
+     "label": "GPT-6 Luna",
+     "catalogue_id": "gpt-6-luna",
+     "score": 36.1,
+     "aa": 28.0,
+     "arena": -1.0
+    },
+    "deepseekv41flash": {
+     "label": "DeepSeek V4.1 Flash 1017",
+     "catalogue_id": "deepseek-v4-1-flash",
+     "score": 41.0,
+     "aa": 32.0,
+     "arena": 2.3
+    },
+    "glm53": {
+     "label": "GLM-5.3",
+     "catalogue_id": "glm-5-3",
+     "score": 42.2,
+     "aa": 32.0,
+     "arena": 3.7
+    },
+    "glm53flash": {
+     "label": "GLM-5.3-Flash",
+     "catalogue_id": "glm-5-3-flash",
+     "score": 37.4,
+     "aa": 28.0,
+     "arena": 0.6
+    },
+    "kimik31pro": {
+     "label": "Kimi K3.1 Pro",
+     "catalogue_id": "kimi-k3-1-pro",
+     "score": 48.9,
+     "aa": 47.0,
+     "arena": 2.1
+    },
+    "minimaxm31flash": {
+     "label": "MiniMax-M3.1-Flash",
+     "catalogue_id": "minimax-m3-1-flash",
+     "score": 34.2,
+     "aa": 29.0,
+     "arena": -4.0
+    },
+    "mimov26pro": {
+     "label": "MiMo-V2.6-Pro",
+     "catalogue_id": "mimo-v2-6-pro",
+     "score": 40.8,
+     "aa": 30.0,
+     "arena": 3.4
+    },
+    "mimov26flash": {
+     "label": "MiMo-V2.6-Flash",
+     "catalogue_id": "mimo-v2-6-flash",
+     "score": 38.3,
+     "aa": 27.0,
+     "arena": 2.3
+    },
+    "grok47": {
+     "label": "Grok 4.7",
+     "catalogue_id": "grok-4-7",
+     "score": 43.0,
+     "aa": 35.0,
+     "arena": 2.8
+    },
+    "mistrallarge4": {
+     "label": "Mistral Large 4",
+     "catalogue_id": "mistral-large-4",
+     "score": 31.8,
+     "aa": 26.0,
+     "arena": -4.9
+    },
+    "museember": {
+     "label": "Muse Ember",
+     "catalogue_id": "muse-ember",
+     "score": 38.3,
+     "aa": 36.0,
+     "arena": -3.6
+    },
+    "musewonder10": {
+     "label": "Muse Wonder",
+     "catalogue_id": "muse-wonder-1-0",
+     "score": 48.1,
+     "aa": 44.0,
+     "arena": 3.0
+    },
+    "inkling2mini": {
+     "label": "Inkling 2 Mini",
+     "catalogue_id": "inkling-2-mini",
+     "score": 20.9,
+     "aa": 20.0,
+     "arena": -14.2
+    },
+    "gemini4neon": {
+     "label": "Gemini 4 Neon",
+     "catalogue_id": "gemini4neon",
+     "score": 71.0,
+     "aa": 62.0,
+     "arena": 19.0
+    },
+    "gemini4carbon": {
+     "label": "Gemini 4 Carbon",
+     "catalogue_id": "gemini4carbon",
+     "score": 68.4,
+     "aa": 60.0,
+     "arena": 17.2
+    },
+    "gemini4argon": {
+     "label": "Gemini 4 Argon",
+     "catalogue_id": "gemini4argon",
+     "score": 59.3,
+     "aa": 51.0,
+     "arena": 12.0
+    },
+    "gemini4hydrogen": {
+     "label": "Gemini 4 Hydrogen",
+     "catalogue_id": "gemini4hydrogen",
+     "score": 64.1,
+     "aa": 54.0,
+     "arena": 15.9
+    }
+   }
   }
  }
 }
