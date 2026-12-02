@@ -402,6 +402,14 @@ def cmd_plan(args) -> int:
             (kept if tb >= floor else hidden).append(r)
         rows = kept
 
+    # The same cap the chart uses: what costs more than ten cents a blended million is not
+    # a candidate, so it is not listed either.
+    def blended_of(r):
+        return 0.025 * r["input"] + 0.97 * r["cache"] + 0.005 * r["output"]
+
+    over_cap = [r for r in rows if blended_of(r) > PRICE_CAP_USD]
+    rows = [r for r in rows if blended_of(r) <= PRICE_CAP_USD]
+
     print(f"dollars per million tokens, on {day.isoformat()}")
     print("  the multiplier, the ceiling and the hour are already in these numbers\n")
     print(f"  {'model':40s} {'tb':>4s} {'plan':14s} {'input':>10s} {'cache read':>11s} "
@@ -423,6 +431,10 @@ def cmd_plan(args) -> int:
         print(f"\n  {len(hidden)} rows are not printed: the board does not rank them at "
               f"{GATES['static']['tbench_min']:.0f} or above ({len(names)} models). "
               f"`--model <id>` prints one, and the chart draws from 30 up.")
+    if over_cap:
+        print(f"  {len(over_cap)} more are not printed: they cost over {PRICE_CAP_USD:g} a "
+              f"blended million, which is the line this table does not cross "
+              f"({', '.join(sorted({r['model'] for r in over_cap})[:4])}...).")
     return 0
 
 
@@ -721,6 +733,11 @@ CHART_COLOURS = {"open-design": (96, 165, 250),
 # A point earns a place on the chart only if the board can judge it: a sub-30
 # route says more about the benchmark's noise than about the plan.
 CHART_TB_MIN = 30.0
+# The owner's rule, 2026-12-02: nothing above ten cents a blended million is considered.
+# A row dearer than this is not a candidate, so it is not a point and not a table row -
+# the chart stops answering "what is best" past here and starts answering "what is best
+# among what we would actually buy".
+PRICE_CAP_USD = 0.1
 
 
 def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
@@ -739,6 +756,10 @@ def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
             cost = (fresh * r["input"] + cache * r["cache"] + written * r["output"]) / 1e6
         else:
             cost = r["input"]
+        if cost > PRICE_CAP_USD:
+            print(f"not drawn: {r['model']} on {r['provider']} - {cost:.4f} is above the "
+                  f"{PRICE_CAP_USD:g} cap")
+            continue
         m = measured.get(r["model"])
         # The gates are Terminal-Bench's: they answer "is this route good enough to use",
         # and a score from another board cannot stand in for that answer.

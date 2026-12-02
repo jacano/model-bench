@@ -1215,9 +1215,12 @@
     {
      "id": "deepseek-v4.1-flash-1017",
      "name": "DeepSeek V4.1 Flash 1017",
-     "input": 0.3,
-     "cache": 0.006,
-     "output": 1.2
+     "input": 0.15,
+     "cache": 0.003,
+     "output": 0.6,
+     "peak_hours_per_day": 7,
+     "peak_multiplier": 2.0,
+     "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
     },
     {
      "id": "deepseek-v4.1-flash-economy",
@@ -1267,12 +1270,9 @@
     {
      "id": "hy4-flash",
      "name": "Hunyuan 4 Flash",
-     "input": 0.025,
-     "cache": 0.000556,
-     "output": 0.1,
-     "peak_hours_per_day": 7,
-     "peak_multiplier": 2.77776,
-     "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
+     "input": 0.069444,
+     "cache": 0.002778,
+     "output": 0.277778
     }
    ],
    "allowances_usd": {
