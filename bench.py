@@ -819,19 +819,13 @@ def draw_png(rows: list[dict], front: list[dict], store: dict,
         for width, shade in ((13, (18, 44, 32)), (7, (30, 74, 51)), (3, (74, 222, 128))):
             dr.line(pts, fill=shade, width=width, joint="curve")
 
-    # Fills first, then the peak rings on top, for the same reason as on the page.
-    for r in [x for x in rows if not x["model"].endswith("(peak)")]:
+    for r in rows:
         x, y = px(r["cost"]), py(r["tb"])
         colour = CHART_COLOURS.get(r["provider"], (200, 200, 200))
         on = any(r is f for f in front)
         d = 9 if on else 6
         dr.ellipse([x - d, y - d, x + d, y + d], fill=colour,
                    outline=(255, 255, 255) if on else None, width=2 if on else 0)
-    for r in [x for x in rows if x["model"].endswith("(peak)")]:
-        x, y = px(r["cost"]), py(r["tb"])
-        colour = CHART_COLOURS.get(r["provider"], (200, 200, 200))
-        d = 9 if any(r is f for f in front) else 7
-        dr.ellipse([x - d, y - d, x + d, y + d], fill=bg, outline=colour, width=3)
 
     placed: list[tuple[float, float, float, float]] = []
     for r in sorted(front, key=lambda r: r["tb"]):
