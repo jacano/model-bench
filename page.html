@@ -178,7 +178,7 @@
       <thead><tr><th>plan</th><th>its strength</th><th>where it stops</th></tr></thead>
       <tbody>
         <tr><td>Command Code GOAT</td>
-          <td>the widest table on the page: 74 models priced, $100 of allowance on DeepSeek V4.1
+          <td>the widest table on the page: 76 models priced, $100 of allowance on DeepSeek V4.1
             Flash, GLM-5.3 Flash and both Ling rows, $70 on GLM-5.3 and GLM-5.2 - and it holds
             both ends of the frontier, the cheapest million and Claude Sonnet 5.5 at 63.9</td>
           <td>every premium row is capped at $10-20, and the route is unmeasured</td></tr>
@@ -199,10 +199,10 @@
       </tbody>
     </table>
 
-    <h2>Beyond the three</h2>
+    <h2>Beyond the four</h2>
     <p class="lead">Worth knowing, and none of them is on the chart: a plan gets a point only if
       it publishes a ceiling its tokens can be priced against and one price per model. A provider
-      keeps a row only if it offers something the three do not, at a price they do not beat.</p>
+      keeps a row only if it offers something the four do not, at a price they do not beat.</p>
     <table>
       <thead><tr><th>plan</th><th>price</th><th>what it gives</th><th>what to watch</th></tr></thead>
       <tbody>
@@ -236,23 +236,18 @@
             blended million is 0.0019 and the UltraFast band is 0.0058 - <em>above</em> the 0.00097
             the cheapest subscription charges, because the promo discounts the peak list while a
             $10 plan already sells that list at a tenth of its price</td></tr>
-        <tr><td><a href="https://surplusintelligence.ai/">Surplus Intelligence</a></td>
-          <td>pay per request</td>
-          <td>an inference <em>market</em>: one base URL, the router picks the cheapest healthy
-            seller, settlement per request</td>
-          <td><strong>removed on 2026-11-30</strong>: for every model it quotes, a $10 plan sells
-            the same tokens for a tenth of the price, and 284 of its 539 models had no seller at
-            all when it was read, so there is nothing here a subscription does not do better</td></tr>
       </tbody>
     </table>
-    <p class="note">Read 2026-11-28 off the sites named in each row. The three below the chart are
-      unmeasured here and priced nowhere in it.</p>
+    <p class="note">Read 2026-12-02 off the sites named in each row. The rows below the chart
+      are priced nowhere in it: none of them publishes a dollar ceiling its tokens can be
+      charged against, and none is measured here.</p>
   </section>
 
   <footer>
-    <span>Every model every plan in <code>data/plans.json</code> that Terminal-Bench ranks
-      at 30 or above and our own run did not fail. Hover a point for its real rates and the
-      list price.</span>
+    <span>Every model every plan in <code>data/plans.json</code> that
+      <span id="footboard">Terminal-Bench</span> scores at <span id="footfloor">30</span> or
+      above and our own run did not fail. Hover a point for its real rates and the list
+      price.</span>
     <span>The chart and its controls are borrowed from
       <a href="https://linearbench.pages.dev/">linearbench</a>; the axes are not.
       <a href="https://github.com/jacano/model-bench">Source</a> ·
@@ -592,6 +587,8 @@ const setBoard = id => {
     b.setAttribute("aria-pressed", b.dataset.b === id ? "true" : "false"));
   document.getElementById("boardname").textContent = BOARDS[id].short;
   document.getElementById("unit").textContent = BOARDS[id].unit;
+  document.getElementById("footboard").textContent = BOARDS[id].short;
+  document.getElementById("footfloor").textContent = BOARDS[id].floor;
   resetView();
   render();
 };
