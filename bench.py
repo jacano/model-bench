@@ -718,7 +718,9 @@ def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
     """Every priced model of every plan, with this board's score and one cost."""
     out = []
     measured = load_measured()
-    models, floor = board["models"], float(board.get("floor") or CHART_TB_MIN)
+    models = board["models"]
+    # 0 is a real floor on a net-improvement board, so it cannot be `or`-ed away.
+    floor = float(board["floor"]) if board.get("floor") is not None else CHART_TB_MIN
     for r in plan_rows(store, day):
         score = board_score(models, r.get("base") or r["model"])
         if score is None or score < floor:
