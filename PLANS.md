@@ -48,7 +48,7 @@ One provider has gone, and the four that remain are in the table above.
 | provider | what it actually is | why it keeps a note |
 | --- | --- | --- |
 | **Coral Bricks** | **$9.99 a month for unlimited tokens** on DeepSeek V4.1 Flash, no meter and no cap — but the key takes **one request at a time**; it also sells per-token tiers | nothing else in the set sells unlimited, and for one serialized agent it is the cheapest thing that exists. Which tier you get is not published |
-| **Experiential Labs** | flat plans with daily token buckets — Free 1M tokens a day, Pro $20, Max $200, Ultra $2,000 — on a router of 300 models | a free daily allowance is something none of the three offers, and the uncensored build measured here went paid on 26 November 2026 |
+| **Experiential Labs** | flat plans with daily token buckets — Free 1M tokens a day, Pro $20, Max $200, Ultra $2,000, each ten times the last — on a gateway of 972 models, with the core three (GPT-6 Luna, DeepSeek V4.1 Flash and Clef) carrying no per-token charge inside the plan and everything else billing against an included credit | a free daily allowance is something none of the four offers, and what the tier buys is speed and headroom rather than access, since every plan runs every model |
 | **OpenGateway** | a gateway: prepaid credits, 114 models, "no monthly invoice and no subscription", and a public promotion feed — DeepSeek V4.1 Flash Eco at −90%, its UltraFast lane at −70% until 01:00Z | a pay-per-request burst in a faster serving lane is not something a $10 plan can sell. But at −90% its blended million is 0.0019 and the fast lane 0.0058, against 0.00097 on the cheapest plan: worth a key for a burst, never as a plan |
 
 ## How many sessions

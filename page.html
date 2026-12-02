@@ -220,15 +220,19 @@
             tiers: Value 0.005 / 0.003 / 0.57, Standard 0.19 / 0.008 / 0.60, Fast 0.45 / 0.009 /
             1.80 per million, no cache write</td></tr>
         <tr><td><a href="https://experientiallabs.ai/pricing">Experiential Labs</a></td>
-          <td>Free $0 · Pro $20 · Max $200 · Ultra $2,000</td>
-          <td>a flat price with no per-token charge inside the limits: 1M tokens a day on Free,
-            10&times; that on Pro, 100&times; on Max, 1,000&times; on Ultra; core models are GPT-6
-            Luna, DeepSeek V4.1 Flash and Clef, and Haiku 5.5 and Qwen3.8 27B join at Ultra</td>
-          <td>the limits are daily token buckets, not dollars, so they cannot sit on this axis. The
-            free tier still serves its core models, but the 132 t/s DeepSeek build measured here
-            came off it: the promotion ended on <strong>26 November 2026</strong>, and that model
-            now answers <code>429 insufficient_quota</code> on a zero balance while the old
-            <code>:free</code> id answers <code>403 model_not_granted</code></td></tr>
+          <td>Free $0 &middot; Pro $20 &middot; Max $200 &middot; Ultra $2,000</td>
+          <td>a flat price: the core models carry <strong>no per-token charge</strong> inside the
+            plan - GPT-6 Luna, DeepSeek V4.1 Flash and Clef, which is a decision endpoint - and
+            each tier multiplies the daily bucket by ten: 1M tokens a day on Free, 10M on Pro,
+            100M on Max, 1B on Ultra, with the speed to match (10, 100, 1,000 and 10,000 requests
+            a minute). One key for 972 models; anything outside the core set bills against an
+            included credit of $20, $200 or $2,000. Claude Haiku 5.5 and Qwen3.8 27B are
+            <em>discounted</em> from Max and <em>included</em> at Ultra, which also discounts
+            Kimi K3</td>
+          <td>the limits are tokens and requests per day, not dollars, so it cannot sit on this
+            axis: the bucket resets at 00:00 UTC and Free's three core models share one pool of
+            10 requests a minute. Every plan runs every model - what the tier buys is speed and
+            headroom, not access</td></tr>
         <tr><td><a href="https://opengateway.ai/">OpenGateway</a></td>
           <td>prepaid credits</td>
           <td>114 models behind one key, with its own faster variants:
