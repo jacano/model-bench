@@ -134,10 +134,11 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Terminal-Bench <span>against</span> price</h1>
+      <h1><span class="boardname" id="boardname">Terminal-Bench</span> <span>against</span> price</h1>
       <div class="sub" id="subject"></div>
       <div class="formula">our cost: list rate &times; multiplier &times; fee &divide; ceiling,
-        the ceiling being the tightest of credits, allowance, week or 5-hour cap</div>
+        the ceiling being the tightest of credits, allowance, week or 5-hour cap ·
+        <span id="unit"></span></div>
     </div>
     <div class="brand">
       <a href="https://github.com/jacano/model-bench">model-bench</a> ·
@@ -147,6 +148,7 @@
   </header>
 
   <div class="bar">
+    <div class="seg" id="board"></div>
     <div class="seg" id="scale">
       <button data-v="log" aria-pressed="true">Log</button>
       <button data-v="linear">Linear</button>
@@ -260,7 +262,9 @@
 </div>
 
 <script>
-const ROWS = __DATA__;
+const BOARDS = __BOARDS__;
+const BOARD_IDS = Object.keys(BOARDS);
+let ROWS = BOARDS[BOARD_IDS[0]].rows;
 const COLOURS = __COLOURS__;
 const PLANS = __PLANS__;
 const state = { scale:"log", dir:"asc", front:true, labels:true, hidden:new Set(), win:null };
@@ -576,7 +580,24 @@ document.querySelectorAll(".chip").forEach(chip => {
 
 document.getElementById("subject").textContent = __SUBJECT__;
 document.getElementById("stamp").textContent = "generated __GENERATED__";
-render();
+
+// The boards: one dataset each, and the floor that board's own distribution justifies.
+document.getElementById("board").innerHTML = BOARD_IDS.map(id =>
+  `<button data-b="${id}" aria-pressed="${id === state.board ? "true" : "false"}">` +
+  `${BOARDS[id].short}</button>`).join("");
+const setBoard = id => {
+  state.board = id;
+  ROWS = BOARDS[id].rows;
+  document.querySelectorAll("#board button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.b === id ? "true" : "false"));
+  document.getElementById("boardname").textContent = BOARDS[id].short;
+  document.getElementById("unit").textContent = BOARDS[id].unit;
+  resetView();
+  render();
+};
+document.querySelectorAll("#board button").forEach(btn =>
+  btn.addEventListener("click", () => setBoard(btn.dataset.b)));
+setBoard(BOARD_IDS[0]);
 </script>
 </body>
 </html>

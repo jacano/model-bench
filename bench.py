@@ -32,6 +32,7 @@ BENCH = Path(__file__).resolve().parent
 DATA = BENCH / "data"
 PLANS_FILE = DATA / "plans.json"
 TBENCH_FILE = DATA / "tbench.json"
+BOARDS_FILE = DATA / "boards.json"
 USAGE_FILE = DATA / "usage.json"
 POLICY = BENCH / "models-policy.yml"
 MEASURED = BENCH / "models.csv"
@@ -155,6 +156,23 @@ def plans() -> dict:
 def tbench() -> dict:
     """The board: model + agent, one row per model, the best run it got."""
     return read_json(TBENCH_FILE)["models"]
+
+
+def boards() -> dict:
+    """Every board the page can draw.
+
+    Terminal-Bench has its own file and its own gates, because it is the one this table
+    measures against; the others live in data/boards.json with the floor their own
+    distribution justifies, keyed by the catalogue id each score belongs to.
+    """
+    out = {"terminal-bench": {"label": "Terminal-Bench 4.1", "short": "Terminal-Bench",
+                              "unit": "resolution rate, %", "floor": CHART_TB_MIN,
+                              "gated": True, "models": tbench()}}
+    if BOARDS_FILE.exists():
+        for key, value in read_json(BOARDS_FILE).get("boards", {}).items():
+            value.setdefault("gated", False)
+            out[key] = value
+    return out
 
 
 def usage() -> dict:
@@ -351,7 +369,12 @@ def explain(r: dict, store: dict) -> None:
 
 def cmd_plan(args) -> int:
     """The price of a million tokens of each kind, after every multiplier."""
-    store, boards = plans(), tbench()
+    store, all_boards = plans(), boards()
+    board_id = getattr(args, "board", None) or "terminal-bench"
+    if board_id not in all_boards:
+        raise SystemExit(f"unknown board {board_id!r}; try {', '.join(all_boards)}")
+    board = all_boards[board_id]
+    scores = board["models"]
     day = args.today or date.today()
     rows = plan_rows(store, day, args.model)
     hidden = []
@@ -362,10 +385,11 @@ def cmd_plan(args) -> int:
             print(f"no plan serves {args.model}; try an id from data/plans.json")
             return 1
     else:
-        floor = GATES["static"]["tbench_min"]
+        floor = (GATES["static"]["tbench_min"] if board_id == "terminal-bench"
+                 else float(board["floor"]))
         kept = []
         for r in rows:
-            tb = board_score(boards, r.get("base") or r["model"]) or 0
+            tb = board_score(scores, r.get("base") or r["model"]) or 0
             (kept if tb >= floor else hidden).append(r)
         rows = kept
 
@@ -374,7 +398,7 @@ def cmd_plan(args) -> int:
     print(f"  {'model':40s} {'tb':>4s} {'plan':14s} {'input':>10s} {'cache read':>11s} "
           f"{'output':>10s} {'blended':>10s}")
     for r in sorted(rows, key=lambda x: (x["input"], x["provider"])):
-        tb = board_score(boards, r.get("base") or r["model"])
+        tb = board_score(scores, r.get("base") or r["model"])
         blended = 0.025 * r["input"] + 0.97 * r["cache"] + 0.005 * r["output"]
         print(f"  {r['model'][:40]:40s} {('%.1f' % tb) if tb else '-':>4s} {r['provider']:14s} "
               f"{r['input']:>10.5f} {r['cache']:>11.5f} {r['output']:>10.5f} "
@@ -690,13 +714,14 @@ CHART_COLOURS = {"open-design": (96, 165, 250),
 CHART_TB_MIN = 30.0
 
 
-def chart_rows(store: dict, boards: dict, day: date, mix=None) -> list[dict]:
-    """Every priced model of every plan, with its board score and one cost."""
+def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
+    """Every priced model of every plan, with this board's score and one cost."""
     out = []
     measured = load_measured()
+    models, floor = board["models"], float(board.get("floor") or CHART_TB_MIN)
     for r in plan_rows(store, day):
-        tb = board_score(boards, r.get("base") or r["model"])
-        if tb is None or tb < CHART_TB_MIN:
+        score = board_score(models, r.get("base") or r["model"])
+        if score is None or score < floor:
             continue
         if mix:
             fresh, cache, written = mix
@@ -704,12 +729,17 @@ def chart_rows(store: dict, boards: dict, day: date, mix=None) -> list[dict]:
         else:
             cost = r["input"]
         m = measured.get(r["model"])
-        if r["model"] in ADMITTED:
+        # The gates are Terminal-Bench's: they answer "is this route good enough to use",
+        # and a score from another board cannot stand in for that answer.
+        if not board.get("gated"):
+            state = "admitted" if r["model"] in ADMITTED else "unmeasured"
+        elif r["model"] in ADMITTED:
             state = "admitted"
         elif m is None:
             state = "unmeasured"
         else:
-            bad = fails_measured(m, tb, GATES["measured"]) + fails_fitness(m, GATES["fitness"])
+            bad = (fails_measured(m, score, GATES["measured"])
+                   + fails_fitness(m, GATES["fitness"]))
             if bad:
                 # A row our own measurement rejected is not a point on the chart. The
                 # gates are what "worth using" means here, and drawing a row that fails
@@ -718,7 +748,7 @@ def chart_rows(store: dict, boards: dict, day: date, mix=None) -> list[dict]:
                       f"{', '.join(bad)}")
                 continue
             state = "measured, passes"
-        out.append({**r, "tb": tb, "cost": cost, "state": state})
+        out.append({**r, "tb": score, "cost": cost, "state": state})
     return out
 
 
@@ -735,38 +765,42 @@ def pareto(rows: list[dict]) -> list[dict]:
 PAGE_FILE = BENCH / "page.html"
 
 
-def write_page(rows: list[dict], store: dict, subject: str,
-               path: Path) -> None:
-    """Fill the template and write it: the page the site serves."""
-    payload = []
-    for r in rows:
-        plan = store["providers"][r["provider"]]
-        payload.append({
-            "model": r["model"], "provider": r["provider"],
-            "plan": plan["plan"], "fee": plan.get("fee_usd"),
-            "tb": round(r["tb"], 2), "state": r.get("state", "unmeasured"),
-            "cost": round(r["cost"], 6), "cap": r.get("ceiling"),
-            "promo": r.get("promo"), "planPromo": r.get("plan_promo"),
-            "eff": {k: round(v, 6) for k, v in r.items()
-                    if k in ("input", "cache", "cache_write", "output")},
-            "list": {k: round(v, 6) for k, v in r["list"].items()},
-        })
+def write_page(boards_payload: dict, store: dict, path: Path) -> None:
+    """Fill the template and write it: the page, with one dataset per board."""
+    payload = {}
+    for bid, board in boards_payload.items():
+        rows = []
+        for r in board["rows"]:
+            plan = store["providers"][r["provider"]]
+            rows.append({
+                "model": r["model"], "provider": r["provider"],
+                "plan": plan["plan"], "fee": plan.get("fee_usd"),
+                "tb": round(r["tb"], 2), "state": r.get("state", "unmeasured"),
+                "cost": round(r["cost"], 6), "cap": r.get("ceiling"),
+                "promo": r.get("promo"), "planPromo": r.get("plan_promo"),
+                "eff": {k: round(v, 6) for k, v in r.items()
+                        if k in ("input", "cache", "cache_write", "output")},
+                "list": {k: round(v, 6) for k, v in r["list"].items()},
+            })
+        payload[bid] = {"label": board["label"], "short": board.get("short", board["label"]),
+                        "unit": board["unit"], "floor": board["floor"], "rows": rows}
     template = PAGE_FILE.read_text(encoding="utf-8")
-    html = (template.replace("__DATA__", json.dumps(payload))
+    html = (template.replace("__BOARDS__", json.dumps(payload))
                 .replace("__COLOURS__", json.dumps({k: "#%02x%02x%02x" % v
                                                     for k, v in CHART_COLOURS.items()}))
                 .replace("__PLANS__", json.dumps(
                     {name: {"plan": p["plan"], "fee": p.get("fee_usd"),
                             "label": p.get("label") or name, "promo": p.get("promo")}
                      for name, p in store["providers"].items()}))
-                .replace("__SUBJECT__", json.dumps(subject))
+                .replace("__SUBJECT__", json.dumps(BLENDED_SUBJECT))
                 .replace("__GENERATED__", date.today().isoformat()))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
-    print(f"written: {path}  ({len(rows)} models)")
+    total = sum(len(b["rows"]) for b in payload.values())
+    print(f"written: {path}  ({total} models over {len(payload)} boards)")
 
 
-def draw_png(rows: list[dict], front: list[dict], store: dict,
+def draw_png(rows: list[dict], front: list[dict], store: dict, board: dict,
              subject: str, path: Path) -> None:
     """The same table as a picture, with Pillow and no other dependency."""
     import math
@@ -803,7 +837,7 @@ def draw_png(rows: list[dict], front: list[dict], store: dict,
     px = lambda c: M + (math.log10(c) - x0) / (x1 - x0) * (W - 2 * M)
     py = lambda t: H - M - (t - y0) / (y1 - y0) * (H - 2 * M)
 
-    dr.text((M, 44), "Terminal-Bench against price, every model every plan sells",
+    dr.text((M, 44), f"{board.get('short', 'Board')} against price, every model every plan sells",
             font=f_title, fill=ink)
     dr.text((M, 84), subject, font=f_lab, fill=dim)
     dr.text((M, 112), "our cost: list rate x multiplier x fee / ceiling - the tightest of "
@@ -900,8 +934,9 @@ def draw_png(rows: list[dict], front: list[dict], store: dict,
                     font=f_tick, fill=(150, 156, 165))
 
     dr.line([(M, H - 96), (W - M, H - 96)], fill=(30, 38, 50))
-    dr.text((M, H - 80), "Every model every plan in data/plans.json that Terminal-Bench "
-            "ranks at 30+ and our own run did not fail. Controls: linearbench.",
+    dr.text((M, H - 80), f"Every model every plan in data/plans.json that "
+            f"{board.get('short', 'the board')} scores at {board['floor']:g}+"
+            f" and our own run did not fail. Controls: linearbench.",
             font=f_tick, fill=(110, 118, 129))
     dr.text((W - M, H - 80), f"model-bench · {date.today().isoformat()}", font=f_tick,
             fill=(110, 118, 129), anchor="ra")
@@ -912,8 +947,8 @@ def draw_png(rows: list[dict], front: list[dict], store: dict,
 
 
 def cmd_chart(args) -> int:
-    """Draw the two axes that decide it: what a million tokens costs, and what the board says."""
-    store, boards = plans(), tbench()
+    """Draw the two axes that decide it: what a million tokens costs, and what a board says."""
+    store, all_boards = plans(), boards()
     mix = BLENDED
     subject = BLENDED_SUBJECT
     if args.mix:
@@ -925,16 +960,28 @@ def cmd_chart(args) -> int:
         if len(mix) != 3 or min(mix) < 0:
             raise SystemExit("--mix wants three token counts, fresh,cache,out")
         subject = f"dollars per turn of {mix[0]:,} fresh + {mix[1]:,} cache + {mix[2]:,} out"
-    rows = chart_rows(store, boards, args.today or date.today(), mix)
+    day = args.today or date.today()
+
+    if args.html:
+        # The page carries every board; the selector switches between them.
+        payload = {}
+        for bid, board in all_boards.items():
+            payload[bid] = {**board, "rows": chart_rows(store, board, day, mix)}
+        if not any(b["rows"] for b in payload.values()):
+            print("nothing to draw")
+            return 1
+        write_page(payload, store, Path(args.html))
+        return 0
+
+    if args.board not in all_boards:
+        raise SystemExit(f"unknown board {args.board!r}; try {', '.join(all_boards)}")
+    board = all_boards[args.board]
+    rows = chart_rows(store, board, day, mix)
     if not rows:
         print("nothing to draw")
         return 1
     front = pareto(rows)
-
-    if args.html:
-        write_page(rows, store, subject, Path(args.html))
-        return 0
-    draw_png(rows, front, store, subject, Path(args.out))
+    draw_png(rows, front, store, board, subject, Path(args.out))
     return 0
 
 
@@ -1440,6 +1487,7 @@ def main() -> int:
     pl = sub.add_parser("plan", help="what a million tokens costs")
     pl.add_argument("--today", type=date.fromisoformat,
                    help="a date (YYYY-MM-DD), for the promos of that day")
+    pl.add_argument("--board", help="which board to score against (default terminal-bench)")
     pl.add_argument("--model", help="one model; without it, everything the board ranks")
     pl.add_argument("--why", action="store_true",
                     help="print each row's arithmetic: list rate, ceiling, fee, blended")
@@ -1455,6 +1503,8 @@ def main() -> int:
     au.set_defaults(fn=cmd_audit)
 
     ch = sub.add_parser("chart", help="the Pareto picture: price against the board")
+    ch.add_argument("--board", default="terminal-bench",
+                    help="which board the png scores against; --html carries them all")
     ch.add_argument("--out", default="frontier.png", help="where to write the png")
     ch.add_argument("--html", help="write an interactive page instead of the png")
     ch.add_argument("--mix", help="fresh,cache,out - price a turn of that shape")

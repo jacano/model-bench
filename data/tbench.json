@@ -1,7 +1,7 @@
 {
  "source": "https://www.tbench.ai/",
  "benchmark": "Terminal-Bench 4.1",
- "fetched": "2026-11-20T16:33:22+01:00",
+ "fetched": "2026-12-02T08:30:00+01:00",
  "models": {
   "copilotfusion": {
    "label": "Copilot Fusion",
@@ -532,6 +532,26 @@
    "date": "Nov 16, 2026",
    "cost_usd": 15.47,
    "tokens": 4479123106
+  },
+  "gemini4neon": {
+   "label": "Gemini 4 Neon",
+   "score": 61.2,
+   "ci95": 2.8,
+   "agent": "Antigravity CLI",
+   "effort": "xhigh",
+   "date": "Nov 18, 2026",
+   "cost_usd": 1900,
+   "tokens": 3200000000
+  },
+  "qwen4max": {
+   "label": "Qwen4 Max",
+   "score": 45.2,
+   "ci95": 3.5,
+   "agent": "mini-swe-agent",
+   "effort": "xhigh",
+   "date": "Nov 16, 2026",
+   "cost_usd": 1300,
+   "tokens": 11600000000
   }
  }
 }

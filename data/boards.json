@@ -1,0 +1,202 @@
+{
+ "updated": "2026-12-02",
+ "boards": {
+  "aa-intelligence": {
+   "label": "Artificial Analysis Intelligence Index",
+   "short": "AA Intelligence",
+   "unit": "index, 0-100",
+   "source": "https://artificialanalysis.ai/leaderboards/models",
+   "fetched": "2026-12-02",
+   "floor": 30.0,
+   "note": "the Intelligence Index that leaderboard prints beside cost and time per task, keyed by the catalogue id it belongs to; a model it does not rank gets no point here, and it ranks by name, not by route",
+   "models": {
+    "claudefable52": {
+     "label": "Claude Fable 5.2",
+     "catalogue_id": "claude-fable-5-2",
+     "score": 65.0,
+     "cost_per_task_usd": 26.54
+    },
+    "claudeopus55": {
+     "label": "Claude Opus 5.5",
+     "catalogue_id": "claude-opus-5-5",
+     "score": 59.0,
+     "cost_per_task_usd": 10.04
+    },
+    "claudesonnet55": {
+     "label": "Claude Sonnet 5.5",
+     "catalogue_id": "claude-sonnet-5-5",
+     "score": 55.0,
+     "cost_per_task_usd": 10.02
+    },
+    "claudehaiku55": {
+     "label": "Claude Haiku 5.5",
+     "catalogue_id": "claude-haiku-5-5",
+     "score": 37.0,
+     "cost_per_task_usd": 0.41
+    },
+    "gpt62astra": {
+     "label": "GPT-6.2 Astra",
+     "catalogue_id": "gpt-6.2-astra",
+     "score": 62.0,
+     "cost_per_task_usd": 4.0
+    },
+    "gpt62sol": {
+     "label": "GPT-6.2 Sol",
+     "catalogue_id": "gpt-6.2-sol",
+     "score": 57.0,
+     "cost_per_task_usd": 1.01
+    },
+    "gpt61terra": {
+     "label": "GPT-6.1 Terra",
+     "catalogue_id": "gpt-6.1-terra",
+     "score": 51.0,
+     "cost_per_task_usd": 0.96
+    },
+    "gpt6luna": {
+     "label": "GPT-6 Luna",
+     "catalogue_id": "gpt-6-luna",
+     "score": 28.0,
+     "cost_per_task_usd": 0.15
+    },
+    "deepseekv41flash": {
+     "label": "DeepSeek V4.1 Flash 1017",
+     "catalogue_id": "deepseek-v4-1-flash",
+     "score": 32.0,
+     "cost_per_task_usd": 0.6
+    },
+    "glm53": {
+     "label": "GLM-5.3",
+     "catalogue_id": "glm-5-3",
+     "score": 32.0,
+     "cost_per_task_usd": 5.01
+    },
+    "glm53flash": {
+     "label": "GLM-5.3-Flash",
+     "catalogue_id": "glm-5-3-flash",
+     "score": 28.0,
+     "cost_per_task_usd": 0.58
+    },
+    "kimik31pro": {
+     "label": "Kimi K3.1 Pro",
+     "catalogue_id": "kimi-k3-1-pro",
+     "score": 47.0,
+     "cost_per_task_usd": 3.68
+    },
+    "qwen4max": {
+     "label": "Qwen4 Max",
+     "catalogue_id": "qwen4-max",
+     "score": 43.0,
+     "cost_per_task_usd": 3.27
+    },
+    "qwen3827b": {
+     "label": "Qwen3.8 27B",
+     "catalogue_id": "qwen3-8-27b",
+     "score": 20.0,
+     "cost_per_task_usd": 3.53
+    },
+    "minimaxm31flash": {
+     "label": "MiniMax-M3.1-Flash",
+     "catalogue_id": "minimax-m3-1-flash",
+     "score": 29.0,
+     "cost_per_task_usd": 0.49
+    },
+    "mimov26pro": {
+     "label": "MiMo-V2.6-Pro",
+     "catalogue_id": "mimo-v2-6-pro",
+     "score": 30.0,
+     "cost_per_task_usd": 0.26
+    },
+    "mimov26flash": {
+     "label": "MiMo-V2.6-Flash",
+     "catalogue_id": "mimo-v2-6-flash",
+     "score": 27.0,
+     "cost_per_task_usd": 0.13
+    },
+    "grok47": {
+     "label": "Grok 4.7",
+     "catalogue_id": "grok-4-7",
+     "score": 35.0,
+     "cost_per_task_usd": 7.77
+    },
+    "hy4": {
+     "label": "Tencent Hy4",
+     "catalogue_id": "hy4",
+     "score": 35.0,
+     "cost_per_task_usd": 1.03
+    },
+    "step5preview": {
+     "label": "Step 5",
+     "catalogue_id": "step-5-preview",
+     "score": 40.0,
+     "cost_per_task_usd": 2.53
+    },
+    "ergo10": {
+     "label": "Amazon Ergo",
+     "catalogue_id": "ergo-1-0",
+     "score": 38.0,
+     "cost_per_task_usd": 1.67
+    },
+    "mistrallarge4": {
+     "label": "Mistral Large 4",
+     "catalogue_id": "mistral-large-4",
+     "score": 26.0,
+     "cost_per_task_usd": 2.06
+    },
+    "ling31flash1019": {
+     "label": "Ling 3.1 Flash 1019",
+     "catalogue_id": "ling-3-1-flash-1019",
+     "score": 30.0,
+     "cost_per_task_usd": 3.19
+    },
+    "museember": {
+     "label": "Muse Ember",
+     "catalogue_id": "muse-ember",
+     "score": 36.0,
+     "cost_per_task_usd": 0.14
+    },
+    "musesparkopen": {
+     "label": "Muse Spark Open",
+     "catalogue_id": "muse-spark-open",
+     "score": 25.0,
+     "cost_per_task_usd": 1.77
+    },
+    "musewonder10": {
+     "label": "Muse Wonder",
+     "catalogue_id": "muse-wonder-1-0",
+     "score": 44.0,
+     "cost_per_task_usd": 6.95
+    },
+    "inkling2mini": {
+     "label": "Inkling 2 Mini",
+     "catalogue_id": "inkling-2-mini",
+     "score": 20.0,
+     "cost_per_task_usd": 0.59
+    },
+    "gemini4neon": {
+     "label": "Gemini 4 Neon",
+     "catalogue_id": "gemini4neon",
+     "score": 62.0,
+     "cost_per_task_usd": 6.44
+    },
+    "gemini4carbon": {
+     "label": "Gemini 4 Carbon",
+     "catalogue_id": "gemini4carbon",
+     "score": 60.0,
+     "cost_per_task_usd": 7.76
+    },
+    "gemini4argon": {
+     "label": "Gemini 4 Argon",
+     "catalogue_id": "gemini4argon",
+     "score": 51.0,
+     "cost_per_task_usd": 7.06
+    },
+    "gemini4hydrogen": {
+     "label": "Gemini 4 Hydrogen",
+     "catalogue_id": "gemini4hydrogen",
+     "score": 54.0,
+     "cost_per_task_usd": 3.16
+    }
+   }
+  }
+ }
+}
