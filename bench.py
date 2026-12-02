@@ -142,6 +142,15 @@ def by_label(table: dict, model_id: str, catalog_slug: str) -> dict | None:
         for key, rec in table.items():
             if key.endswith(probe) or probe.endswith(key):
                 return rec
+    # A build number is the same model: `deepseek-v4.1-flash-1017` is what a plan calls the
+    # row the board keys as `deepseekv41flash`, so a probe that starts with the key and ends
+    # in digits is the same model, not a different one.
+    for probe in probes:
+        if not probe:
+            continue
+        for key, rec in table.items():
+            if probe.startswith(key) and probe[len(key):].isdigit():
+                return rec
     return by_build(table, probes)
 
 
