@@ -354,6 +354,7 @@ def cmd_plan(args) -> int:
     store, boards = plans(), tbench()
     day = args.today or date.today()
     rows = plan_rows(store, day, args.model)
+    hidden = []
     if args.model:
         rows = [r for r in rows if r["model"] == args.model or
                 norm((r.get("base") or r["model"]).split("/")[-1]) == norm(args.model)]
@@ -362,7 +363,11 @@ def cmd_plan(args) -> int:
             return 1
     else:
         floor = GATES["static"]["tbench_min"]
-        rows = [r for r in rows if (board_score(boards, r.get("base") or r["model"]) or 0) >= floor]
+        kept = []
+        for r in rows:
+            tb = board_score(boards, r.get("base") or r["model"]) or 0
+            (kept if tb >= floor else hidden).append(r)
+        rows = kept
 
     print(f"dollars per million tokens, on {day.isoformat()}")
     print("  the multiplier, the ceiling and the hour are already in these numbers\n")
@@ -377,6 +382,14 @@ def cmd_plan(args) -> int:
     if args.why:
         for r in sorted(rows, key=lambda x: (x["input"], x["provider"])):
             explain(r, store)
+    if hidden:
+        # A model under the admission floor is priced and stored, just not printed here; say
+        # so, or the list reads as if the plan does not sell it - and a bracketed model's
+        # peak twin disappears with its base row.
+        names = sorted({(r.get("base") or r["model"]) for r in hidden})
+        print(f"\n  {len(hidden)} rows are not printed: the board does not rank them at "
+              f"{GATES['static']['tbench_min']:.0f} or above ({len(names)} models). "
+              f"`--model <id>` prints one, and the chart draws from 30 up.")
     return 0
 
 
