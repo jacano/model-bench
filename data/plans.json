@@ -284,13 +284,6 @@
    "output": 50.0,
    "cache": 0.25
   },
-  "hy4-preview": {
-   "name": "Tencent Hy4 Preview",
-   "turn": 0.008324,
-   "input": 0.834,
-   "output": 2.501,
-   "cache": 0.042
-  },
   "hy4": {
    "name": "Tencent Hy4",
    "input": 0.834,
@@ -842,8 +835,7 @@
     "Step 5": 20.0,
     "Tencent Hy3": 70.0,
     "Tencent Hy4": 20.0,
-    "Tencent Hy4 Flash": 15.0,
-    "Tencent Hy4 Preview": 20.0
+    "Tencent Hy4 Flash": 15.0
    },
    "processing_fee": true,
    "processing_fee_usd": 0.0,
@@ -939,14 +931,6 @@
      "cache": 0.19,
      "output": 4.0,
      "cache_write": 0.95
-    },
-    {
-     "id": "hy4-preview",
-     "factor": 1.0,
-     "input": 0.834,
-     "cache": 0.042,
-     "output": 2.501,
-     "cache_write": 0.834
     },
     {
      "id": "deepseek-v4-flash-vision-exp",
@@ -1054,15 +1038,6 @@
      "cache": 0.022,
      "output": 1.98,
      "cache_write": 0.66
-    },
-    {
-     "id": "hy4-preview",
-     "monthly_limit_usd": 30,
-     "input": 0.834,
-     "cache": 0.042,
-     "output": 2.501,
-     "rate_source": "catalogue",
-     "cache_write": 0.834
     },
     {
      "id": "mimo-v2.6-pro",
