@@ -161,7 +161,8 @@
       <button data-v="reset" title="Back to the whole plot">Reset</button>
     </div>
     <span class="count" id="count"></span>
-    <span class="hint">scroll to zoom · drag to pan · double-click to reset</span>
+    <span class="hint">● off-peak · ○ peak hours · scroll to zoom · drag to pan · double-click to
+      reset</span>
     <div class="legend" id="legend"></div>
   </div>
 
@@ -423,9 +424,17 @@ function render() {
     });
   }
 
-  rows.forEach(r => {
+  // Fills first, then the peak rings on top: a twin that lands a few pixels from its
+  // off-peak dot must not be buried under a neighbour's fill.
+  rows.filter(r => !r.model.endsWith("(peak)")).forEach(r => {
+    const colour = COLOURS[r.provider] || "#94a3b8";
     out += `<circle class="dot" data-i="${ROWS.indexOf(r)}" cx="${xOf(r)}" cy="${yOf(r.tb)}"
-              r="7" fill="${COLOURS[r.provider] || '#94a3b8'}" stroke="#0a0d12" stroke-width="1.5"/>`;
+             r="7" fill="${colour}" stroke="#0a0d12" stroke-width="1.5"/>`;
+  });
+  rows.filter(r => r.model.endsWith("(peak)")).forEach(r => {
+    const colour = COLOURS[r.provider] || "#94a3b8";
+    out += `<circle class="dot peak" data-i="${ROWS.indexOf(r)}" cx="${xOf(r)}" cy="${yOf(r.tb)}"
+             r="7" fill="none" stroke="${colour}" stroke-width="3.5"/>`;
   });
   out += "</g>";
   svg.innerHTML = out;

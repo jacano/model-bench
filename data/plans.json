@@ -205,7 +205,7 @@
    "cache": 0.5
   },
   "step-5-preview": {
-   "name": "Step 5 Preview",
+   "name": "Step 5",
    "turn": 0.0095,
    "input": 1.0,
    "output": 2.7,
@@ -729,6 +729,19 @@
    "input": 3.0,
    "output": 15.0,
    "cache": 0.3
+  },
+  "ergo-1-0": {
+   "name": "Ergo 1.0",
+   "input": 1.0,
+   "output": 3.0,
+   "cache": 0.03,
+   "cache_write": 1.25
+  },
+  "glm-5-4": {
+   "name": "GLM-5.4",
+   "input": 1.4,
+   "output": 4.4,
+   "cache": 0.26
   }
  },
  "providers": {
@@ -737,7 +750,7 @@
    "billing": "monthly",
    "fee_usd": 10.0,
    "credits_usd": 100.0,
-   "note": "every row of catalog-2026-11-10.csv; list prices are off-peak (17 h/day), weekdays 01-04 and 06-10 UTC double. The plan sells $100 of usage for $10, so a dollar of usage costs ten cents. Page 2026-11-18: the per-model table names 65 models with their monthly credits - $100 on four, $70 on four, down to $10 on one - and this block now carries that table whole, where it used to fall back to the whole $100 pool for any model it did not name. The models the table does not list (Opus 5.5, Fable 5.x) still fall back to it. A processing fee is printed on top of the $10 and the charge carried none. The same catalogue is sold at $1 for $10 of usage, also ten cents a dollar: at a thousand requests a month the cheap tier is enough and costs a tenth. Cross-checked 2026-11-22 against real-api-pricing: its GOAT points cap every model at a $70 shared pool where this block uses the page's $100, so its prices for the shared-pool models read about 43% dearer; nothing moved here on that account. Page 2026-11-28: the GOAT table names 76 models and the block now prices 74 of them. Inkling 2 Mini joins at $15; the older eight the page lists at the standard $20 (Kimi K2.5, Kimi K2.6, GLM-5, GLM-5.1, Qwen 3.6 Max Preview, Qwen 3.7 Flash, MiniMax M2.5, MiniMax M2.7) were in neither the catalogue nor the block and are now in both; and four names the block already carried - Tencent Hy4, Tencent Hy4 Flash, Qwen 4 Max, Inkling 2 Mini - were priced nowhere, because a model's row is its catalogue row, so the catalogue gained those four. The headline allowances did not move: $100 on DeepSeek V4.1 Flash, GLM-5.3 Flash and both Ling rows, $70 on GLM-5.2, GLM-5.3, Tencent Hy3 and Qwen 3.8 27B, $60 on DeepSeek V4 Flash and its Fast lane and Kimi K2.7 Code, $50 on LongCat 2.0, $47 on MiniMax M3, $40 on Gemini 3.8 Flash, $33 on the Qwen 3.6 Plus and 3.7 rows, $20 on the standard two-thirds, $15 on Qwen 4 Max, Tencent Hy4 Flash and Inkling 2 Mini, $10 on Claude Sonnet 5.5 and MiMo V2.6 Pro UltraSpeed, and Haiku 5.5's $20. The windows are the same $20 / $50 / $100, and the tiers around GOAT (Go $1, Pro $20, Max $100 and $200, Teams $40, MOAT credits at $10 a month) are recorded, not priced.",
+   "note": "every row of catalog-2026-11-10.csv; list prices are off-peak (17 h/day), weekdays 01-04 and 06-10 UTC double. The plan sells $100 of usage for $10, so a dollar of usage costs ten cents. Page 2026-11-18: the per-model table names 65 models with their monthly credits - $100 on four, $70 on four, down to $10 on one - and this block now carries that table whole, where it used to fall back to the whole $100 pool for any model it did not name. The models the table does not list (Opus 5.5, Fable 5.x) still fall back to it. A processing fee is printed on top of the $10 and the charge carried none. The same catalogue is sold at $1 for $10 of usage, also ten cents a dollar: at a thousand requests a month the cheap tier is enough and costs a tenth. Cross-checked 2026-11-22 against real-api-pricing: its GOAT points cap every model at a $70 shared pool where this block uses the page's $100, so its prices for the shared-pool models read about 43% dearer; nothing moved here on that account. Page 2026-11-28: the GOAT table names 76 models and the block now prices 74 of them. Inkling 2 Mini joins at $15; the older eight the page lists at the standard $20 (Kimi K2.5, Kimi K2.6, GLM-5, GLM-5.1, Qwen 3.6 Max Preview, Qwen 3.7 Flash, MiniMax M2.5, MiniMax M2.7) were in neither the catalogue nor the block and are now in both; and four names the block already carried - Tencent Hy4, Tencent Hy4 Flash, Qwen 4 Max, Inkling 2 Mini - were priced nowhere, because a model's row is its catalogue row, so the catalogue gained those four. The headline allowances did not move: $100 on DeepSeek V4.1 Flash, GLM-5.3 Flash and both Ling rows, $70 on GLM-5.2, GLM-5.3, Tencent Hy3 and Qwen 3.8 27B, $60 on DeepSeek V4 Flash and its Fast lane and Kimi K2.7 Code, $50 on LongCat 2.0, $47 on MiniMax M3, $40 on Gemini 3.8 Flash, $33 on the Qwen 3.6 Plus and 3.7 rows, $20 on the standard two-thirds, $15 on Qwen 4 Max, Tencent Hy4 Flash and Inkling 2 Mini, $10 on Claude Sonnet 5.5 and MiMo V2.6 Pro UltraSpeed, and Haiku 5.5's $20. The windows are the same $20 / $50 / $100, and the tiers around GOAT (Go $1, Pro $20, Max $100 and $200, Teams $40, MOAT credits at $10 a month) are recorded, not priced. 2026-12-02: two rows joined - Ergo 1.0 at 1.00 / 3.00 / 0.03 with a 1.25 cache write and $20 of credits, and GLM-5.4 at 1.40 / 4.40 / 0.26 with $15 - and Step 5 Preview is called Step 5, same rates and the same $20. The windows and the $100 pool did not move.",
    "models": "catalog",
    "feed_exceptions": [
     "jev",
@@ -764,8 +777,7 @@
     "DeepSeek V4.1 Flash": 100.0,
     "DeepSeek V4.1 Flash Fast": 60.0,
     "DeepSeek V4.1 Flash Ultrafast": 20.0,
-    "Gemini 3.7 Flash": 40.0,
-    "Gemini 3.8 Flash": 40.0,
+    "Ergo 1.0": 20.0,
     "GLM-5": 20.0,
     "GLM-5.1": 20.0,
     "GLM-5.2": 70.0,
@@ -773,9 +785,12 @@
     "GLM-5.3": 70.0,
     "GLM-5.3 Flash": 100.0,
     "GLM-5.3 FlashX": 20.0,
+    "GLM-5.4": 15.0,
     "GPT-5.6 Luna": 20.0,
     "GPT-5.6 Sol": 20.0,
     "GPT-6 Luna": 20.0,
+    "Gemini 3.7 Flash": 40.0,
+    "Gemini 3.8 Flash": 40.0,
     "Grok 4.5": 20.0,
     "Grok 4.6": 20.0,
     "Grok 4.7": 20.0,
@@ -824,7 +839,7 @@
     "Qwen 4 Max": 15.0,
     "Step 3.5 Flash": 20.0,
     "Step 3.7 Flash": 20.0,
-    "Step 5 Preview": 20.0,
+    "Step 5": 20.0,
     "Tencent Hy3": 70.0,
     "Tencent Hy4": 20.0,
     "Tencent Hy4 Flash": 15.0,
@@ -982,41 +997,41 @@
     {
      "id": "kimi-k3",
      "monthly_limit_usd": 15,
-     "input": 3.0,
+     "input": 3,
      "cache": 0.3,
-     "output": 15.0,
-     "cache_write": 3.0
+     "output": 15,
+     "cache_write": 3
     },
     {
      "id": "kimi-k3.1-pro",
      "monthly_limit_usd": 60,
-     "input": 2.0,
+     "input": 2,
      "cache": 0.2,
-     "output": 10.0,
+     "output": 10,
      "rate_source": "catalogue",
-     "cache_write": 2.0,
+     "cache_write": 2,
      "note": "2026-11-28: the Go models endpoint raised the allowance from $15 to $60, four times the usage for the same $10; the rate is unchanged."
     },
     {
      "id": "qwen3.8-max",
      "monthly_limit_usd": 15,
-     "input": 2.0,
+     "input": 2,
      "cache": 0.25,
-     "output": 6.0,
+     "output": 6,
      "cache_write": 2.5
     },
     {
      "id": "step-5",
      "monthly_limit_usd": 15,
-     "input": 1.0,
+     "input": 1,
      "cache": 0.1,
      "output": 2.7,
      "rate_source": "catalogue",
-     "cache_write": 1.0
+     "cache_write": 1
     },
     {
      "id": "gemini-4-argon",
-     "monthly_limit_usd": 30,
+     "monthly_limit_usd": 15,
      "input": 4,
      "cache": 0.2,
      "output": 20,
@@ -1034,7 +1049,11 @@
     },
     {
      "id": "deepseek-v4-pro",
-     "monthly_limit_usd": 15
+     "monthly_limit_usd": 15,
+     "input": 0.66,
+     "cache": 0.022,
+     "output": 1.98,
+     "cache_write": 0.66
     },
     {
      "id": "hy4-preview",
@@ -1104,7 +1123,7 @@
      "cache": 0.006,
      "output": 1.2,
      "rate_source": "catalogue",
-     "cache_write": 0.0,
+     "cache_write": 0,
      "note": "2026-11-28: the endpoint renamed longcat-2.0 to longcat-2.5, same rates and the same $60; it is now the only LongCat row there."
     },
     {
@@ -1118,7 +1137,11 @@
     },
     {
      "id": "deepseek-v4.1-flash",
-     "monthly_limit_usd": 100
+     "monthly_limit_usd": 100,
+     "input": 0.15,
+     "cache": 0.003,
+     "output": 0.6,
+     "cache_write": 0.15
     },
     {
      "id": "muse-spark-1.3-contributor",
@@ -1182,7 +1205,7 @@
     "week_usd": 50.0
    },
    "promo": "first month $4.9 with an invite code",
-   "note": "Go at $9.9 a month, $99 a year: the plan's own API gives it $100 of included usage, $25 in any 5 hours and $50 in any 7, and a monthly cap on every model it sells - $100 on DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash Eco and GLM-5.3, $66 on GLM-5.2, GLM-5.3 Flash, GLM-5.3 FlashX, Kimi K2.7 Code, Qwen3.7 Plus and MiniMax M3, $60 on Hy4, $50 on Claude Haiku 4.5, $33 on Qwen3.8 Flash, $22 on MiniMax M3.1 Flash, $10 on Claude Fable 5.1 and 5.2, and $17 on sixteen. Read 2026-11-30: the catalogue carries 29 chat models and no Claude at all - fable 5.2, opus 5.5 and sonnet 5.5 followed the eight that left on the 28th - and DeepSeek V4.1 Flash 1017 lost its off-peak half, the feed carrying one price of 0.30 / 0.006 / 1.20 where it carried 0.15 / 0.003 / 0.60 for seventeen hours a day, which doubles its blended million to 0.00191. Hy4 was repriced from 0.834 / 2.501 to 6 / 18 and hy4-flash joined at 0.5 / 0.02 / 2 with an off-peak 0.18. Eight GPT rows stay out under the 2026-11-24 rule because their price doubles past 272K of context, which is why the block carries 21. Kept on watch rather than bought: on the one model this page is about it is now the dearest of the four, and it wins nothing else, but the plan changes its catalogue week by week and its 5-hour window is the deepest here. Its route is unmeasured.",
+   "note": "Go at $9.9 a month, $99 a year: the plan's own API gives it $100 of included usage, $25 in any 5 hours and $50 in any 7, and a monthly cap on every model it sells - $100 on DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash Eco and GLM-5.3, $66 on GLM-5.2, GLM-5.3 Flash, GLM-5.3 FlashX, Kimi K2.7 Code, Qwen3.7 Plus and MiniMax M3, $60 on Hy4, $50 on Claude Haiku 4.5, $33 on Qwen3.8 Flash, $22 on MiniMax M3.1 Flash, $10 on Claude Fable 5.1 and 5.2, and $17 on sixteen. Read 2026-11-30: the catalogue carries 29 chat models and no Claude at all - fable 5.2, opus 5.5 and sonnet 5.5 followed the eight that left on the 28th - and DeepSeek V4.1 Flash 1017 lost its off-peak half, the feed carrying one price of 0.30 / 0.006 / 1.20 where it carried 0.15 / 0.003 / 0.60 for seventeen hours a day, which doubles its blended million to 0.00191. Hy4 was repriced from 0.834 / 2.501 to 6 / 18 and hy4-flash joined at 0.5 / 0.02 / 2 with an off-peak 0.18. Eight GPT rows stay out under the 2026-11-24 rule because their price doubles past 272K of context, which is why the block carries 21. Kept on watch rather than bought: on the one model this page is about it is now the dearest of the four, and it wins nothing else, but the plan changes its catalogue week by week and its 5-hour window is the deepest here. Its route is unmeasured. 2026-12-02: the catalogue is down to 20 chat models and 12 priced ones - MiniMax M3.1 Flash and the whole Kimi and Qwen families left it, hy4 came back to 0.833 / 2.5 and hy4-flash to 0.069 / 0.18 with an off-peak 0.025, and glm-5.3-flashx moved to 0.394. DeepSeek V4.1 Flash 1017 is still 0.30 with no off-peak.",
    "models": [
     {
      "id": "MiniMax-M2.7",
@@ -1204,13 +1227,6 @@
      "input": 0.6,
      "cache": 0.12,
      "output": 2.4
-    },
-    {
-     "id": "MiniMax-M3.1-Flash",
-     "name": "MiniMax M3.1 Flash",
-     "input": 0.15,
-     "cache": 0.015,
-     "output": 0.6
     },
     {
      "id": "deepseek-v4-pro-0813",
@@ -1263,89 +1279,32 @@
     {
      "id": "glm-5.3-flashx",
      "name": "GLM-5.3 FlashX",
-     "input": 0.37,
-     "cache": 0.075,
-     "output": 1.25
+     "input": 0.394366,
+     "cache": 0.112394,
+     "output": 1.380282
     },
     {
      "id": "hy4",
      "name": "Hunyuan 4",
-     "input": 6.0,
-     "cache": 0.3,
-     "output": 18.0
+     "input": 0.833333,
+     "cache": 0.041667,
+     "output": 2.5
     },
     {
      "id": "hy4-flash",
      "name": "Hunyuan 4 Flash",
-     "input": 0.18,
-     "cache": 0.004,
-     "output": 0.72,
+     "input": 0.025,
+     "cache": 0.000556,
+     "output": 0.1,
      "peak_hours_per_day": 7,
-     "peak_multiplier": 2.7777777777777777,
+     "peak_multiplier": 2.77776,
      "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
-    },
-    {
-     "id": "kimi-k2.7-code",
-     "name": "Kimi K2.7 Code",
-     "input": 0.95,
-     "cache": 0.19,
-     "output": 4.0
-    },
-    {
-     "id": "kimi-k3",
-     "name": "Kimi K3",
-     "input": 3.0,
-     "cache": 0.3,
-     "output": 15.0
-    },
-    {
-     "id": "kimi-k3.1-pro",
-     "name": "Kimi K3.1 Pro",
-     "input": 2.0,
-     "cache": 0.2,
-     "output": 10.0
-    },
-    {
-     "id": "qwen3.6-plus",
-     "name": "Qwen3.6 Plus",
-     "input": 0.5,
-     "cache": 0.1,
-     "output": 3.0
-    },
-    {
-     "id": "qwen3.7-max",
-     "name": "Qwen3.7 Max",
-     "input": 2.5,
-     "cache": 0.5,
-     "output": 7.5
-    },
-    {
-     "id": "qwen3.7-plus",
-     "name": "Qwen3.7 Plus",
-     "input": 0.4,
-     "cache": 0.08,
-     "output": 1.6
-    },
-    {
-     "id": "qwen3.8-flash",
-     "name": "Qwen3.8 Flash",
-     "input": 0.16,
-     "cache": 0.016,
-     "output": 0.47
-    },
-    {
-     "id": "qwen3.8-max",
-     "name": "Qwen3.8 Max",
-     "input": 2.0,
-     "cache": 0.25,
-     "output": 6.0
     }
    ],
    "allowances_usd": {
     "MiniMax M2.7": 17.0,
     "MiniMax M2.7 Highspeed": 17.0,
     "MiniMax M3": 66.0,
-    "MiniMax M3.1 Flash": 22.0,
     "DeepSeek V4 Pro 0813": 17.0,
     "DeepSeek V4.1 Flash 1017": 100.0,
     "DeepSeek V4.1 Flash Eco": 100.0,
@@ -1354,15 +1313,7 @@
     "GLM-5.3 Flash": 66.0,
     "GLM-5.3 FlashX": 66.0,
     "Hunyuan 4": 60.0,
-    "Hunyuan 4 Flash": 30.0,
-    "Kimi K2.7 Code": 66.0,
-    "Kimi K3": 17.0,
-    "Kimi K3.1 Pro": 17.0,
-    "Qwen3.6 Plus": 17.0,
-    "Qwen3.7 Max": 17.0,
-    "Qwen3.7 Plus": 66.0,
-    "Qwen3.8 Flash": 33.0,
-    "Qwen3.8 Max": 17.0
+    "Hunyuan 4 Flash": 30.0
    },
    "sources": {
     "pricing": "https://openkodo.dev/pricing",
