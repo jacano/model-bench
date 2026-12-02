@@ -323,7 +323,11 @@ def plan_rows(store: dict, day: date, want: str | None = None) -> list[dict]:
             # from the catalogue".
             hours, mult = m.get("peak_hours_per_day"), m.get("peak_multiplier")
             shapes = [("", 1.0)]
-            if hours and mult:
+            if m.get("billed_multiplier"):
+                # The owner's rule: where a provider bills the higher half, that is the price
+                # to show - one point, at what the invoice says, not the teaser rate.
+                shapes = [("", float(m["billed_multiplier"]))]
+            elif hours and mult:
                 shapes = [(" (off-peak)", 1.0), (" (peak)", float(mult))]
             elif "input" not in m:
                 hours, mult = row.get("peak_hours_per_day"), row.get("peak_multiplier")
