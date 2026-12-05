@@ -1,3 +1,5 @@
 slug,name,speed_tps,ttft_s,cache_hit,prefill_ms_per_1k,cache_loop_hit,errors_10,tools_valid
 deepseek-v4.1-flash,DeepSeek V4.1 Flash (OpenDesign),103,2.26,1.000,18.2,1.00,0,1.00
 deepseek-v4.1-flash-eco,DeepSeek V4.1 Flash Eco (OpenDesign),59,2.52,1.000,87.7,1.00,0,1.00
+deepseek-v4.1-flash-1017,OpenKodo DeepSeek V4.1 Flash 1017,112,1.6,1.000,17.4,1.00,0,1.00
+deepseek-v4.1-flash-economy,OpenKodo DeepSeek V4.1 Flash Economy,61,2.03,1.000,76.8,1.00,0,1.00

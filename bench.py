@@ -771,12 +771,16 @@ def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
             print(f"not drawn: {r['model']} on {r['provider']} - {cost:.4f} is above the "
                   f"{PRICE_CAP_USD:g} cap")
             continue
-        m = measured.get(r["model"])
+        # A bracketed model is drawn as "id (off-peak)" and "id (peak)", but the measurement
+        # is stored under the id alone: strip the suffix before looking it up, or a measured
+        # route reads as unmeasured just because its price has two halves.
+        base_id = r.get("base") or r["model"]
+        m = measured.get(base_id) or measured.get(r["model"])
         # The gates are Terminal-Bench's: they answer "is this route good enough to use",
         # and a score from another board cannot stand in for that answer.
         if not board.get("gated"):
-            state = "admitted" if r["model"] in ADMITTED else "unmeasured"
-        elif r["model"] in ADMITTED:
+            state = "admitted" if base_id in ADMITTED else "unmeasured"
+        elif base_id in ADMITTED:
             state = "admitted"
         elif m is None:
             state = "unmeasured"
