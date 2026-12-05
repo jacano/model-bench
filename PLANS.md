@@ -56,13 +56,14 @@ One provider has gone, and the four that remain are in the table above.
 No provider sells "sessions" — they meter requests and dollars — so a session has to be
 defined before it can be counted. Here it is: **one long agentic session = 100 turns, each
 turn a 36k-token context with 99% of it cached and 600 tokens of output.** At DeepSeek V4.1
-Flash list rates that is $0.00052 a turn on Command Code and OpenCode, and $0.00104 on
-OpenDesign and on OpenKodo, both of which bill the peak half of the schedule all day.
+Flash list rates that is $0.00052 a turn on Command Code, OpenCode and OpenKodo - the
+three that quote the off-peak half as their list - and $0.00104 on OpenDesign, the only
+one that charges the peak half all day.
 
 | plan | a turn | turns in a 5-hour window | sessions in a month | sessions in a 5-hour window |
 | --- | --- | --- | --- | --- |
 | OpenDesign Go | $0.00104 | 9,600 | 1,152 | 96 |
-| OpenKodo Go | $0.00104 | 23,996 | 960 | 240 |
+| OpenKodo Go | $0.00052 | 47,992 | 1,920 | 480 |
 | Command Code GOAT | $0.00052 | 38,394 | 1,920 | 384 |
 | OpenCode Go | $0.00052 | 38,394 | 1,920 | 384 |
 
