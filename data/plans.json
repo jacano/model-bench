@@ -735,6 +735,24 @@
    "input": 1.4,
    "output": 4.4,
    "cache": 0.26
+  },
+  "minimax-m4": {
+   "name": "MiniMax M4",
+   "input": 0.8,
+   "output": 3.1,
+   "cache": 0.05
+  },
+  "inkling-2-small": {
+   "name": "Inkling 2 Small",
+   "input": 0.3,
+   "output": 1.0,
+   "cache": 0.03
+  },
+  "subq-savant-1-4": {
+   "name": "SubQ Savant 1.4",
+   "input": 0.1,
+   "output": 0.5,
+   "cache": 0.01
   }
  },
  "providers": {
@@ -789,6 +807,7 @@
     "Grok 4.7": 20.0,
     "Inkling": 20.0,
     "Inkling 2 Mini": 15.0,
+    "Inkling 2 Small": 20.0,
     "Inkling Small": 20.0,
     "Jev": 20.0,
     "Jev 1.14.0": 20.0,
@@ -808,6 +827,7 @@
     "MiniMax M2.7": 20.0,
     "MiniMax M3": 47.0,
     "MiniMax M3.1 Flash": 20.0,
+    "MiniMax M4": 20.0,
     "Mistral Large 4": 20.0,
     "Muse Ember": 20.0,
     "Muse Spark 1.2": 20.0,
@@ -833,6 +853,7 @@
     "Step 3.5 Flash": 20.0,
     "Step 3.7 Flash": 20.0,
     "Step 5": 20.0,
+    "SubQ Savant 1.4": 15.0,
     "Tencent Hy3": 70.0,
     "Tencent Hy4": 20.0,
     "Tencent Hy4 Flash": 15.0
@@ -867,7 +888,7 @@
     {
      "id": "deepseek-v4.1-flash",
      "factor": 0.5,
-     "promo": "Black Friday: unlimited DeepSeek V4.1 Flash on new annual plans, up to 50% off - its countdown said under a day left when read on 2026-12-02, not 5 December",
+     "promo": "Black Friday: unlimited MAGI-2 and GLM-5.4 plus MiniMax M4 on new annual plans, up to 50% off - its countdown read under a day when checked on 2026-12-05",
      "billed_note": "console 2026-11-16: 107 in / 94 out / 256 cache read at 0,30-1,20-0,006, billing x1, plan contribution x0,5 -> 0,0001 credits. The page's 0,5x is the x0,5 it charges; only Haiku differs.",
      "input": 0.3,
      "cache": 0.006,
@@ -1167,6 +1188,22 @@
      "cache": 0.003,
      "output": 0.281,
      "cache_write": 0.07
+    },
+    {
+     "id": "glm-5.4",
+     "monthly_limit_usd": 15,
+     "input": 1.4,
+     "cache": 0.26,
+     "output": 4.4,
+     "cache_write": 1.4
+    },
+    {
+     "id": "minimax-m4",
+     "monthly_limit_usd": 15,
+     "input": 0.8,
+     "cache": 0.05,
+     "output": 3.1,
+     "cache_write": 0.8
     }
    ],
    "sources": {
@@ -1188,25 +1225,11 @@
    "note": "Go at $9.9 a month, $99 a year: the plan's own API gives it $100 of included usage, $25 in any 5 hours and $50 in any 7, and a monthly cap on every model it sells - $100 on DeepSeek V4.1 Flash 1017, DeepSeek V4.1 Flash Eco and GLM-5.3, $66 on GLM-5.2, GLM-5.3 Flash, GLM-5.3 FlashX, Kimi K2.7 Code, Qwen3.7 Plus and MiniMax M3, $60 on Hy4, $50 on Claude Haiku 4.5, $33 on Qwen3.8 Flash, $22 on MiniMax M3.1 Flash, $10 on Claude Fable 5.1 and 5.2, and $17 on sixteen. Read 2026-11-30: the catalogue carries 29 chat models and no Claude at all - fable 5.2, opus 5.5 and sonnet 5.5 followed the eight that left on the 28th - and DeepSeek V4.1 Flash 1017 lost its off-peak half, the feed carrying one price of 0.30 / 0.006 / 1.20 where it carried 0.15 / 0.003 / 0.60 for seventeen hours a day, which doubles its blended million to 0.00191. Hy4 was repriced from 0.834 / 2.501 to 6 / 18 and hy4-flash joined at 0.5 / 0.02 / 2 with an off-peak 0.18. Eight GPT rows stay out under the 2026-11-24 rule because their price doubles past 272K of context, which is why the block carries 21. Kept on watch rather than bought: on the one model this page is about it is now the dearest of the four, and it wins nothing else, but the plan changes its catalogue week by week and its 5-hour window is the deepest here. Its route is unmeasured. 2026-12-02: the catalogue is down to 20 chat models and 12 priced ones - MiniMax M3.1 Flash and the whole Kimi and Qwen families left it, hy4 came back to 0.833 / 2.5 and hy4-flash to 0.069 / 0.1 with an off-peak 0.025 and a 20x peak bracket, and glm-5.3-flashx moved to 0.394. DeepSeek V4.1 Flash 1017 is still 0.30 with no off-peak. 2026-12-02, later: this feed is in flux. Within twenty minutes hy4 answered 0,833 / 2,5 and then 6 / 18, and hy4-flash 0,18 and then 0,5 as its nominal with a 0,1 off-peak - a twenty-fold peak bracket - so the block keeps the last reading and `audit` reports every move. Nothing here should be quoted as a settled price until it stops flipping.",
    "models": [
     {
-     "id": "MiniMax-M2.7",
-     "name": "MiniMax M2.7",
-     "input": 0.3,
-     "cache": 0.06,
-     "output": 1.2
-    },
-    {
-     "id": "MiniMax-M2.7-highspeed",
-     "name": "MiniMax M2.7 Highspeed",
-     "input": 0.6,
-     "cache": 0.06,
-     "output": 2.4
-    },
-    {
-     "id": "MiniMax-M3",
-     "name": "MiniMax M3",
-     "input": 0.6,
-     "cache": 0.12,
-     "output": 2.4
+     "id": "MiniMax-M4",
+     "name": "MiniMax M4",
+     "input": 1.05,
+     "cache": 0.066,
+     "output": 4.05
     },
     {
      "id": "deepseek-v4-pro-0813",
@@ -1237,13 +1260,6 @@
      "peak_hours_per_day": 7,
      "peak_multiplier": 2.0,
      "peak_note": "peak 01-04 & 06-10 UTC, Mon-Fri"
-    },
-    {
-     "id": "glm-5.2",
-     "name": "GLM-5.2",
-     "input": 1.4,
-     "cache": 0.26,
-     "output": 4.4
     },
     {
      "id": "glm-5.3",
@@ -1282,18 +1298,15 @@
     }
    ],
    "allowances_usd": {
-    "MiniMax M2.7": 17.0,
-    "MiniMax M2.7 Highspeed": 17.0,
-    "MiniMax M3": 66.0,
-    "DeepSeek V4 Pro 0813": 17.0,
+    "MiniMax M4": 100.0,
+    "DeepSeek V4 Pro 0813": 80.0,
     "DeepSeek V4.1 Flash 1017": 100.0,
     "DeepSeek V4.1 Flash Eco": 100.0,
-    "GLM-5.2": 66.0,
-    "GLM-5.3": 100.0,
-    "GLM-5.3 Flash": 66.0,
-    "GLM-5.3 FlashX": 66.0,
-    "Hunyuan 4": 60.0,
-    "Hunyuan 4 Flash": 30.0
+    "GLM-5.3": 70.000021,
+    "GLM-5.3 Flash": 70.000021,
+    "GLM-5.3 FlashX": 70.000021,
+    "Hunyuan 4": 70.000021,
+    "Hunyuan 4 Flash": 70.000021
    },
    "sources": {
     "pricing": "https://openkodo.dev/pricing",
@@ -1303,7 +1316,21 @@
     "plans_api": "https://openkodo.dev/api/public/plans",
     "models_api": "https://openkodo.dev/api/public/models"
    },
-   "billing_seen": "nothing charged and no console read: the block is the plan's own public API, read 2026-11-30"
+   "billing_seen": "nothing charged and no console read: the block is the plan's own public API, read 2026-11-30",
+   "plans_seen": [
+    [
+     "go",
+     9.9
+    ],
+    [
+     "pro",
+     19.9
+    ],
+    [
+     "max",
+     99.0
+    ]
+   ]
   }
  }
 }

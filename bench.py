@@ -535,7 +535,14 @@ def feed_open_kodo(store: dict, provider: str, day: date) -> tuple[list[str], li
     plans = fetch_json(AUDIT[provider]["plans"])
     models = {m["code"]: m for m in fetch_json(AUDIT[provider]["models"])["models"]}
     go = next(p for p in plans["plans"] if p["code"] == "go")
-    caps = plans["model_limits"]["go"]
+    # The plan API moved the per-model caps from `model_limits` (by display name) to
+    # `model_allowances` (by model code, in micros) on 2026-12-05. Read whichever is there.
+    if plans.get("model_allowances"):
+        caps = plans["model_allowances"]["go"]
+        caps_field = "model_allowances.go"
+    else:
+        caps = plans["model_limits"]["go"]
+        caps_field = "model_limits.go"
 
     problems, notes = [], []
     for label, got, want, field in (
