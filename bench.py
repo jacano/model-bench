@@ -56,6 +56,16 @@ GATEWAYS = {
     # OFM_BASE overrides the address, OFM_API_KEY carries the key.
     "ofm": (os.environ.get("OFM_BASE") or "http://127.0.0.1:18899/v1", "OFM_API_KEY"),
 }
+# `measure` names a gateway, models.csv names a plan, and they are not the same word
+# for the same route: the gateway is the door, the plan is the row in data/plans.json.
+# A measurement stored under the gateway's name is a row `chart_rows` never finds.
+PLAN_OF_GATEWAY = {
+    "command-code": "command-code",
+    "opendesign": "open-design",
+    "open-kodo": "open-kodo",
+    "opencode": "opencode",
+    "ofm": "experiential",
+}
 
 # A million tokens at the shape Real API Pricing publishes, and the shape a coding agent
 # mostly moves: 97% cache, 2.5% fresh input, 0.5% output. `--mix` prices another shape.
@@ -112,13 +122,27 @@ def by_build(table: dict, probes: list[str]) -> dict | None:
     glued on. Bare digits only, or "flash" would reach "flash-fast" - and at least
     two of them, because a build is a date (1017, 0902) while "glm-5" followed by a
     single 3 is the next version, a different model with a different score."""
+    found: dict[str, dict] = {}
     for probe in probes:
         if not probe:
             continue
         for key, rec in table.items():
             rest = key[len(probe):] if key.startswith(probe) else ""
             if rest.isdigit() and len(rest) >= 2:
-                return rec
+                found[key] = rec
+    return one(found, "by_build", probes)
+
+
+def one(found: dict, how: str, probes: list[str]) -> dict | None:
+    """A pass that finds more than one row has not identified the model, it has
+    guessed: two keys are two models, and taking whichever came first in the dict is
+    how `ergo-1-0` was read as Amazon's Ergo. Refuse, and say which keys tied."""
+    if not found:
+        return None
+    if len(found) == 1:
+        return next(iter(found.values()))
+    if AMBIGUOUS is not None:
+        AMBIGUOUS.append((probes[0] if probes else "", how, sorted(found)))
     return None
 
 
@@ -131,27 +155,34 @@ def board_score(board: dict, model_id: str) -> float | None:
 def by_label(table: dict, model_id: str, catalog_slug: str) -> dict | None:
     """Some boards write "Haiku 5.5" where we write "claude-haiku-5-5": the label
     may drop the maker, or carry the build. Exact first, then the shorter name
-    inside the longer one, then bare digits."""
+    inside the longer one, then bare digits - and a pass that ties decides nothing."""
     probes = probes_for(model_id, catalog_slug)
     for probe in probes:
         if probe in table:
             return table[probe]
+    found: dict[str, dict] = {}
     for probe in probes:
         if not probe:
             continue
         for key, rec in table.items():
             if key.endswith(probe) or probe.endswith(key):
-                return rec
+                found[key] = rec
+    hit = one(found, "substring", probes)
+    if hit is not None:
+        return hit
     # A build number is the same model: `deepseek-v4.1-flash-1017` is what a plan calls the
     # row the board keys as `deepseekv41flash`, so a probe that starts with the key and ends
-    # in digits is the same model, not a different one.
+    # in digits is the same model - and two digits at least, because one is a version.
+    found = {}
     for probe in probes:
         if not probe:
             continue
         for key, rec in table.items():
-            if probe.startswith(key) and probe[len(key):].isdigit():
-                return rec
-    return by_build(table, probes)
+            rest = probe[len(key):] if probe.startswith(key) else ""
+            if rest.isdigit() and len(rest) >= 2:
+                found[key] = rec
+    hit = one(found, "build", probes)
+    return hit if hit is not None else by_build(table, probes)
 
 
 def read_json(path: Path) -> dict:
@@ -1445,6 +1476,75 @@ def cmd_measure(args) -> int:
     return live(args.model, args.tbench)
 
 
+# --------------------------------------------------------------------------- session
+
+SESSION_STEPS = 10
+SESSION_BASE_LINES = 150          # about 6k tokens to start
+SESSION_TOOL_LINES = 40           # each tool result adds ~1.6k tokens
+
+
+def cmd_session(args) -> int:
+    """Time an agentic loop, not one call: the context grows, and so does the wait.
+
+    A route can be fast on a cold, small request and unusable three steps later. What an
+    agent feels is the tail of the per-step distribution and how it moves as the transcript
+    grows, so this runs `--steps` requests with a synthetic tool result appended between
+    them, and reports median, p90 and max - plus the ratio between them.
+    """
+    global KEY, BASE, KEY_ENV, API
+    KEY_ENV, BASE = GATEWAYS[args.provider][1], GATEWAYS[args.provider][0]
+    API = args.api
+    KEY = api_key()
+    model = args.model
+    steps = int(args.steps or SESSION_STEPS)
+
+    transcript = corpus(0, int(getattr(args, "context_k", 6) or 6) * 25)
+    rows = []
+    for step in range(1, steps + 1):
+        hard = getattr(args, "hard", False)
+        ask = (
+            f"Step {step}. A list of 12 numbers is given. Reason it through, then call "
+            f"get_weather for Seville. Numbers: {corpus(9000 + step, 3)}"
+            if hard else
+            f"Step {step}. Call get_weather for Seville. Do not answer in prose."
+        )
+        prompt = transcript + "\n\n" + ask
+        start = time.perf_counter()
+        try:
+            data = call(model, prompt, int(getattr(args, "max_tokens", 4096) or 4096),
+                        tools=TOOLS)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  step {step}: failed - {type(exc).__name__}: {str(exc)[:90]}")
+            continue
+        elapsed = time.perf_counter() - start
+        out_tokens, cached = usage_tokens(data)
+        prompt_tokens = (data.get("usage", {}).get("prompt_tokens")
+                         or data.get("usage", {}).get("input_tokens") or 0)
+        rows.append({"step": step, "wall": elapsed, "prompt": prompt_tokens,
+                     "cached": cached, "out": out_tokens})
+        transcript += ("\n\nAssistant: <tool call get_weather(Seville)>"
+                       + corpus(step * SESSION_TOOL_LINES, SESSION_TOOL_LINES)
+                       + "Tool: 31 C, clear skies.")
+
+    if not rows:
+        print("no step completed")
+        return 1
+    walls = sorted(r["wall"] for r in rows)
+    mid = walls[len(walls) // 2]
+    p90 = walls[int(len(walls) * 0.9) - 1] if len(walls) > 1 else walls[0]
+    hits = sum(1 for r in rows if r["cached"] and r["cached"] >= r["prompt"] * 0.5)
+    print(f"{model}: {len(rows)} steps")
+    print(f"  {'step':>4s} {'wall':>7s} {'prompt':>8s} {'cached':>8s} {'out':>4s}")
+    for r in rows:
+        print(f"  {r['step']:4d} {r['wall']:7.1f} {r['prompt']:8d} {r['cached']:8d} "
+              f"{r['out']:4d}")
+    print(f"\n  median {mid:.1f} s   p90 {p90:.1f} s   max {walls[-1]:.1f} s   "
+          f"tail p90/median {p90 / mid:.1f}x")
+    print(f"  cache read on {hits}/{len(rows)} steps   "
+          f"total {sum(walls):.0f} s for {len(rows)} steps")
+    return 0
+
+
 # --------------------------------------------------------------------------- agentic
 
 MODULE = '''"""Small pricing helpers. Three behaviours are expected; one is broken."""
@@ -1602,6 +1702,22 @@ def main() -> int:
     a.add_argument("--rounds", type=int, default=3,
                    help="fresh workspace every round; all of them must pass")
     a.set_defaults(fn=cmd_agentic)
+
+    se = sub.add_parser("session", help="time an agentic loop, tail and all")
+    se.add_argument("--provider", default="opendesign", choices=sorted(GATEWAYS),
+                    help="which plan serves it")
+    se.add_argument("--model", default="deepseek-v4.1-flash", help="the id to loop through")
+    se.add_argument("--steps", type=int, default=SESSION_STEPS,
+                    help="how many steps; the transcript grows on every one")
+    se.add_argument("--context-k", type=int, default=6,
+                    help="thousands of tokens the transcript starts with")
+    se.add_argument("--max-tokens", type=int, default=4096,
+                    help="room for the answer; too small and a route cannot show its verbosity")
+    se.add_argument("--hard", action="store_true",
+                    help="steps that demand reasoning, so the answer volume is measured too")
+    se.add_argument("--api", default="completions", choices=("completions", "responses"),
+                    help="the OpenAI shape the route speaks; open-design serves responses")
+    se.set_defaults(fn=cmd_session)
 
     args = p.parse_args()
     return args.fn(args)
