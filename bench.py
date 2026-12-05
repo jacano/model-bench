@@ -1225,7 +1225,8 @@ def api_key() -> str:
     if not CREDS.exists():
         raise SystemExit(f"no {CREDS}. A live run needs {KEY_ENV} there; every free "
                          f"subcommand works without it.")
-    m = re.search(KEY_ENV + r':\s*"([^"]+)"', CREDS.read_text(encoding="utf-8"))
+    # The file may quote the value or not: `NAME: "sk-..."` and `NAME: sk-...` both read.
+    m = re.search(KEY_ENV + r':\s*"?([^"\s]+)"?', CREDS.read_text(encoding="utf-8"))
     if not m:
         raise SystemExit(f"no {KEY_ENV} in {CREDS}")
     return m.group(1)
