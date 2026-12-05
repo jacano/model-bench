@@ -28,4 +28,8 @@ criteria:
 # If two blocks ever serve the same id, measure says so instead of guessing.
 admitted:
   - id: deepseek-v4.1-flash
+    provider: open-design
     note: cheapest route on a cold cache, completions
+  - id: deepseek-v4.1-flash-1017
+    provider: open-kodo
+    note: 112 t/s, 1.60 s to first token on 2026-12-05, cheaper than the route above

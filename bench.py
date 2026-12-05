@@ -190,11 +190,17 @@ def usage() -> dict:
 
 
 def load_policy() -> tuple[dict, set]:
-    """The gates and the admitted ids, as models-policy.yml states them."""
+    """The gates and the admitted ids, as models-policy.yml states them.
+
+    An id alone cannot say which provider's route it is - `deepseek-v4.1-flash` is both
+    OpenDesign's route and the id OpenCode gives the same model - so the block may tag
+    each admitted entry with the provider it belongs to.
+    """
     gates: dict[str, dict[str, float]] = {}
     admitted: set[str] = set()
     phase = None
     section = None
+    current = None
     for line in POLICY.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^    (static|measured|fitness):\s*$", line)
         if m:
@@ -209,7 +215,12 @@ def load_policy() -> tuple[dict, set]:
             continue
         m = re.match(r"^  - id:\s*(\S+)", line)
         if m and section == "admitted":
-            admitted.add(m.group(1))
+            current = m.group(1)
+            admitted.add(current)
+            continue
+        m = re.match(r"^    provider:\s*(\S+)", line)
+        if m and section == "admitted" and current:
+            ADMITTED_PROVIDERS[current] = m.group(1)
     # A gate that fails to parse is worse than no gate: the helper that reads it
     # crashes on the key and the crash says nothing about the file. Say it here.
     for phase in ("static", "measured", "fitness"):
@@ -221,6 +232,7 @@ def load_policy() -> tuple[dict, set]:
 
 # Read once at import: the gate helpers below use them, and so does anything that
 # imports this file rather than running it.
+ADMITTED_PROVIDERS: dict[str, str] = {}
 GATES, ADMITTED = load_policy()
 # --------------------------------------------------------------------------- plan: money
 
@@ -775,12 +787,15 @@ def chart_rows(store: dict, board: dict, day: date, mix=None) -> list[dict]:
         # is stored under the id alone: strip the suffix before looking it up, or a measured
         # route reads as unmeasured just because its price has two halves.
         base_id = r.get("base") or r["model"]
-        m = measured.get(base_id) or measured.get(r["model"])
+        m = (measured.get(f"{r['provider']}:{base_id}")
+             or measured.get(f"{r['provider']}:{r['model']}"))
         # The gates are Terminal-Bench's: they answer "is this route good enough to use",
         # and a score from another board cannot stand in for that answer.
+        admitted_here = base_id in ADMITTED and ADMITTED_PROVIDERS.get(
+            base_id, r["provider"]) == r["provider"]
         if not board.get("gated"):
-            state = "admitted" if base_id in ADMITTED else "unmeasured"
-        elif base_id in ADMITTED:
+            state = "admitted" if admitted_here else "unmeasured"
+        elif admitted_here:
             state = "admitted"
         elif m is None:
             state = "unmeasured"
@@ -1062,17 +1077,26 @@ API = "completions"
 
 
 def load_measured() -> dict:
+    """The stored measurements, keyed by provider and route.
+
+    Two plans can hand the same model the same id - OpenDesign and OpenCode both call
+    their DeepSeek route `deepseek-v4.1-flash` - so the provider is part of the key, or a
+    plan that was never measured reads another plan's numbers.
+    """
     out = {}
     for r in csv.DictReader(open(MEASURED, encoding="utf-8")):
+
         def num(k):
             v = r.get(k) or ""
             return float(v) if v else None
-        out[r["slug"]] = {
+
+        rec = {
             "id": r["slug"], "name": r["name"],
             "speed": num("speed_tps"), "ttft": num("ttft_s"), "cache": num("cache_hit"),
             "prefill": num("prefill_ms_per_1k"), "cache_loop": num("cache_loop_hit"),
             "errors": num("errors_10"), "tools": num("tools_valid"),
         }
+        out[f"{r.get('provider') or ''}:{r['slug']}"] = rec
     return out
 
 
@@ -1186,8 +1210,10 @@ def measured_gates(models: dict) -> list[str]:
 
 def menu(models: dict) -> list[str]:
     """The policy, the measured table and the DSH config must name the same rows."""
+    # The table is keyed by provider and route; an admitted id is the route alone.
+    stored = {k.split(":", 1)[1] if ":" in k else k for k in models}
     problems = [f"{i} is admitted but has no row in models.csv"
-                for i in ADMITTED if i not in models]
+                for i in ADMITTED if i not in stored]
     if not DSH_CONFIG.is_file():
         # Half of this check reads a file in another repository. Say which one and how
         # to get it, rather than raising a FileNotFoundError nobody can act on.
