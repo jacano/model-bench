@@ -888,7 +888,7 @@
     {
      "id": "deepseek-v4.1-flash",
      "factor": 0.5,
-     "promo": "Black Friday: unlimited MAGI-2 and GLM-5.4 plus MiniMax M4 on new annual plans, up to 50% off - its countdown read under a day when checked on 2026-12-05",
+     "promo": "Black Friday: unlimited MAGI-2 and GLM-5.4 plus MiniMax M4 on new annual plans, up to 50% off - read on 2026-12-05, still counting down",
      "billed_note": "console 2026-11-16: 107 in / 94 out / 256 cache read at 0,30-1,20-0,006, billing x1, plan contribution x0,5 -> 0,0001 credits. The page's 0,5x is the x0,5 it charges; only Haiku differs.",
      "input": 0.3,
      "cache": 0.006,
